@@ -33,13 +33,6 @@ const certificateGroups = [
         logo: "images/logos/ibm.png",
         date: "",
       },
-      {
-        title: "Google Prompting Essentials",
-        issuer: "Google",
-        logo: "images/logos/google.png",
-        date: "Issued Oct 2025",
-        credentialId: "82A43RESQ4OE",
-      },
     ],
   },
   {
