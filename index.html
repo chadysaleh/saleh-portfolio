@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <div>
+        <h1>My Portfolio</h1>
+        <p class="tagline">A collection of things I've made.</p>
+      </div>
+      <a class="social-link" href="https://www.linkedin.com/in/chady-saleh/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab is-active" role="tab" data-target="experience" aria-selected="true">Experience</button>
+      <button class="tab" role="tab" data-target="projects" aria-selected="false">Projects</button>
+      <button class="tab" role="tab" data-target="education" aria-selected="false">Education</button>
+      <button class="tab" role="tab" data-target="certificates" aria-selected="false">Certificates</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="experience" class="panel is-active" role="tabpanel" aria-label="Experience">
+      <div class="experience-list"></div>
+    </section>
+
+    <section id="projects" class="panel" role="tabpanel" aria-label="Projects">
+      <div class="projects-grid"></div>
+    </section>
+
+    <section id="education" class="panel" role="tabpanel" aria-label="Education">
+      <div class="edu-grid"></div>
+    </section>
+
+    <section id="certificates" class="panel" role="tabpanel" aria-label="Certificates">
+      <div class="cert-groups"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> — Built by me.</p>
+    <a class="footer-link" href="https://www.linkedin.com/in/chady-saleh/" target="_blank" rel="noopener">LinkedIn</a>
+  </footer>
+
+  <script src="js/projects.js"></script>
+  <script src="js/certificates.js"></script>
+  <script src="js/education.js"></script>
+  <script src="js/experience.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
