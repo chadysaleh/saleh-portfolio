@@ -40,7 +40,16 @@ certificateGroups.forEach((group) => {
   column.append(make("h2", "strong item", group.category));
   group.items.forEach((cert) => {
     const date = cert.date.replace("Issued ", "");
-    column.append(entry(cert.title, [cert.issuer, date].filter(Boolean).join(", ")));
+    const item = entry(cert.title, [cert.issuer, date].filter(Boolean).join(", "));
+    // Certificates with a verification link get a clickable title
+    if (cert.url) {
+      const link = make("a", "", cert.title + " ↗");
+      link.href = cert.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      item.firstChild.replaceChildren(link);
+    }
+    column.append(item);
   });
   byId("certificate-list").append(column);
 });

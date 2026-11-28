@@ -1,6 +1,6 @@
 // ------------------------------------------------------------------
 // CERTIFICATES — grouped by category.
-// Each item: title, issuer, logo, date, and optional expiry / credentialId.
+// Each item: title, issuer, logo, date, and optional expiry / credentialId / url (verification link).
 // Edit freely; the Certificates tab is generated from this file.
 // ------------------------------------------------------------------
 
@@ -116,6 +116,7 @@ const certificateGroups = [
         logo: "images/logos/edx.png",
         date: "Issued Sep 2025",
         credentialId: "b714c57e15c9483f9b8c1c39a3c20afe",
+        url: "https://courses.edx.org/certificates/b714c57e15c9483f9b8c1c39a3c20afe",
       },
       {
         title: "Macroeconomics of Climate: Green Public Finance (edX)",
@@ -123,6 +124,7 @@ const certificateGroups = [
         logo: "images/logos/edx.png",
         date: "Issued Jun 2025",
         credentialId: "ce9f764697c945468ab13ccd3320188c",
+        url: "https://courses.edx.org/certificates/ce9f764697c945468ab13ccd3320188c",
       },
     ],
   },
