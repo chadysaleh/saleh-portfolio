@@ -54,3 +54,14 @@ byId("theme").addEventListener("click", () => {
 });
 
 byId("year").textContent = new Date().getFullYear();
+
+// Connect box: opens on click, closes on outside click or Escape
+const connectButton = byId("connect-button");
+const connectBox = byId("connect-box");
+function setConnect(open) {
+  connectBox.classList.toggle("open", open);
+  connectButton.setAttribute("aria-expanded", String(open));
+}
+connectButton.addEventListener("click", () => setConnect(!connectBox.classList.contains("open")));
+document.addEventListener("click", (e) => { if (!e.target.closest(".connect")) setConnect(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setConnect(false); });

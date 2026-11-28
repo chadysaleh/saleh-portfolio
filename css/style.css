@@ -44,3 +44,19 @@ button:hover { color: var(--fg); }
   .columns { gap: 48px; margin-top: 56px; }
   .block { margin-top: 56px; }
 }
+
+/* Connect button and box, top right */
+.connect { position: absolute; top: 24px; right: 24px; z-index: 10; }
+.connect > button { font-size: 13px; color: var(--fg); background: var(--bg); padding: 4px 16px; }
+.connect-box {
+  position: absolute; top: calc(100% + 10px); right: 0; min-width: 230px;
+  display: flex; flex-direction: column; padding: 8px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.97); transform-origin: top right;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+.connect-box.open { opacity: 1; visibility: visible; transform: none; }
+.connect-box a { text-decoration: none; padding: 7px 12px; border-radius: 8px; }
+.connect-box a:hover { background: rgba(128, 128, 128, 0.15); }
+@media (prefers-reduced-motion: reduce) { .connect-box { transition: none; } }
