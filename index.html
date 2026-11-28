@@ -4,48 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chady Saleh</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,wght@1,400&display=swap" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-top">
-      <div>
-        <h1>Chady Saleh</h1>
-        <p class="tagline">A collection of things I've made.</p>
-      </div>
-      <a class="social-link" href="https://www.linkedin.com/in/chady-saleh/" target="_blank" rel="noopener">LinkedIn</a>
+  <main>
+    <header>
+      <h1>Chady Saleh</h1>
+      <p><em>Building useful AI.</em> I turn business problems into working tools, drawing on AI business and economics. Currently AI Business Associate at Eurocomp Garage.</p>
+      <p>In the past I have built for <a href="#work">healthcare and finance</a> teams.</p>
+    </header>
+
+    <div class="columns">
+      <section id="work"><h2>Work</h2><div id="work-list"></div></section>
+      <section><h2>Experience</h2><div id="experience-list"></div></section>
+      <section><h2>Study</h2><div id="education-list"></div></section>
     </div>
 
-    <nav class="tabs" role="tablist" aria-label="Sections">
-      <button class="tab is-active" role="tab" data-target="experience" aria-selected="true">Experience</button>
-      <button class="tab" role="tab" data-target="projects" aria-selected="false">Projects</button>
-      <button class="tab" role="tab" data-target="education" aria-selected="false">Education</button>
-      <button class="tab" role="tab" data-target="certificates" aria-selected="false">Certificates</button>
-    </nav>
-  </header>
-
-  <main>
-    <section id="experience" class="panel is-active" role="tabpanel" aria-label="Experience">
-      <div class="experience-list"></div>
+    <section class="block">
+      <h2>Certificates</h2>
+      <div class="certs" id="certificate-list"></div>
     </section>
 
-    <section id="projects" class="panel" role="tabpanel" aria-label="Projects">
-      <div class="projects-grid"></div>
+    <section class="block">
+      <h2 class="strong">Connect</h2>
+      <p>Find me on <a href="https://www.linkedin.com/in/chady-saleh/" target="_blank" rel="noopener">LinkedIn</a> or <a href="https://github.com/chadysaleh" target="_blank" rel="noopener">GitHub</a>.</p>
     </section>
 
-    <section id="education" class="panel" role="tabpanel" aria-label="Education">
-      <div class="edu-grid"></div>
-    </section>
-
-    <section id="certificates" class="panel" role="tabpanel" aria-label="Certificates">
-      <div class="cert-groups"></div>
-    </section>
+    <footer>
+      <span>&copy; <span id="year"></span> Chady Saleh</span>
+      <button type="button" id="theme">Light / dark</button>
+    </footer>
   </main>
-
-  <footer class="site-footer">
-    <p>&copy; <span id="year"></span> — Built by me.</p>
-    <a class="footer-link" href="https://www.linkedin.com/in/chady-saleh/" target="_blank" rel="noopener">LinkedIn</a>
-  </footer>
 
   <script src="js/projects.js"></script>
   <script src="js/certificates.js"></script>
