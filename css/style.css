@@ -22,7 +22,7 @@ a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--l
 a:hover { text-decoration-color: var(--fg); }
 .muted { color: var(--muted); }
 
-.columns { display: grid; grid-template-columns: 1.35fr 1fr 0.9fr; gap: 48px; margin-top: 72px; align-items: start; }
+.columns { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) max-content; gap: 48px; margin-top: 72px; align-items: start; }
 .item { margin-top: 26px; }
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
@@ -46,7 +46,7 @@ button:hover { color: var(--fg); }
 }
 
 /* Name on the left, Connect on the right, both inside the content width */
-.top { max-width: 640px; display: flex; justify-content: space-between; align-items: center; height: 26px; }
+.top { display: flex; justify-content: space-between; align-items: center; height: 26px; }
 .connect { position: relative; z-index: 10; }
 .connect > button { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.75; color: var(--fg); padding: 2px 14px; }
 .connect > button::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-1px) rotate(45deg); transition: transform 0.25s ease; }
