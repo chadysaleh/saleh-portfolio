@@ -57,21 +57,4 @@ const experience = [
       "Developed a HIPAA-compliant RAG platform using Haystack 2.0 and Gemini 2.0 Flash to predict post-operative sepsis risk from medical PDFs. The system delivers evidence-based risk assessments grounded in SIRS/qSOFA frameworks providing clinicians with accurate and diagnostic support.",
     ],
   },
-  {
-    role: "AI Transformation Lead",
-    company: "Danber Technologies",
-    type: "Contract",
-    period: "Nov 2025 - Mar 2026 · 5 mos",
-    location: "",
-    bullets: [],
-  },
-  {
-    role: "Automotive Intern",
-    company: "German Experts Car Maintenance LLC",
-    logo: "images/logos/germanexperts.png",
-    type: "Internship",
-    period: "Dec 2024 - Jan 2025 · 2 mos",
-    location: "Abu Dhabi Emirate, United Arab Emirates · On-site",
-    bullets: [],
-  },
 ];
