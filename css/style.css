@@ -46,7 +46,7 @@ button:hover { color: var(--fg); }
 }
 
 /* Name on the left, Connect on the right, both inside the content width */
-.top { display: flex; justify-content: space-between; align-items: center; height: 26px; }
+.top { max-width: 640px; display: flex; justify-content: space-between; align-items: center; height: 26px; }
 .connect { position: relative; z-index: 10; }
 .connect > button { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.75; color: var(--fg); padding: 2px 14px; }
 .connect > button::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-1px) rotate(45deg); transition: transform 0.25s ease; }
