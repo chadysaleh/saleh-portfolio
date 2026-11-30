@@ -65,3 +65,4 @@ button:hover { color: var(--fg); }
 .connect-box a { text-decoration: none; padding: 6px 12px; border-radius: 8px; }
 .connect-box a:hover { background: rgba(128, 128, 128, 0.15); }
 @media (prefers-reduced-motion: reduce) { .connect-box, .connect > button::after { transition: none; } }
+.connect-box a svg { display: block; margin: 4px 0; }
