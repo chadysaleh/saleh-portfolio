@@ -56,10 +56,9 @@ certificateGroups.forEach((group) => {
 
 // Light / dark, remembered between visits
 const root = document.documentElement;
-try { root.classList.toggle("light", localStorage.getItem("theme") === "light"); } catch (e) {}
 byId("theme").addEventListener("click", () => {
-  const light = root.classList.toggle("light");
-  try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+  const dark = root.classList.toggle("dark");
+  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
 });
 
 byId("year").textContent = new Date().getFullYear();

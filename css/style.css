@@ -1,7 +1,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-:root { --bg: #1b1b1b; --fg: #ededed; --muted: #a0a0a0; --line: #3a3a3a; color-scheme: dark; }
-:root.light { --bg: #fcfcfc; --fg: #171717; --muted: #6b6b6b; --line: #d4d4d4; color-scheme: light; }
+:root { --bg: #fcfcfc; --fg: #171717; --muted: #6b6b6b; --line: #d4d4d4; color-scheme: light; }
+:root.dark { --bg: #1b1b1b; --fg: #ededed; --muted: #a0a0a0; --line: #3a3a3a; color-scheme: dark; }
 
 body {
   background: var(--bg);
