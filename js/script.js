@@ -54,11 +54,15 @@ certificateGroups.forEach((group) => {
   byId("certificate-list").append(column);
 });
 
-// Light / dark, remembered between visits
+// Light / dark button. A choice that differs from the device setting is remembered;
+// choosing the device setting goes back to following it.
 const root = document.documentElement;
 byId("theme").addEventListener("click", () => {
   const dark = root.classList.toggle("dark");
-  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+  try {
+    if (dark === window.matchMedia("(prefers-color-scheme: dark)").matches) localStorage.removeItem("theme");
+    else localStorage.setItem("theme", dark ? "dark" : "light");
+  } catch (e) {}
 });
 
 byId("year").textContent = new Date().getFullYear();
