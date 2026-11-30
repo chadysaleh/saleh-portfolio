@@ -52,27 +52,24 @@ button:hover { color: var(--fg); }
 .connect > button::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-1px) rotate(45deg); transition: transform 0.25s ease; }
 .connect > button[aria-expanded="true"]::after { transform: translateY(1px) rotate(225deg); }
 
-/* Dropdown: expands downward, right edge lined up with the button */
+/* Dropdown: expands downward, right edge lined up with the button.
+   Two rows of equal height: the logos, then the email with its copy button. */
 .connect-box {
   position: absolute; top: calc(100% + 8px); right: 0; width: max-content;
-  display: flex; flex-direction: column; padding: 4px;
-  background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
-  clip-path: inset(0 0 100% 0 round 14px); opacity: 0; visibility: hidden;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
+  clip-path: inset(0 0 100% 0 round 12px); opacity: 0; visibility: hidden;
   transition: clip-path 0.3s ease, opacity 0.2s ease, visibility 0.3s;
 }
-.connect-box.open { clip-path: inset(0 0 0 0 round 14px); opacity: 1; visibility: visible; }
-.connect-box a { text-decoration: none; border-radius: 8px; }
-.connect-box a:hover { background: rgba(128, 128, 128, 0.15); }
-@media (prefers-reduced-motion: reduce) { .connect-box, .connect > button::after { transition: none; } }
-
-/* Logos side by side, then the email with its copy button under a thin divider */
-.logos { display: flex; justify-content: center; gap: 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
-.logos a { display: flex; padding: 8px; }
-.email { display: flex; align-items: center; gap: 4px; font-size: 13px; }
-.email a { padding: 4px 8px; }
-.email button { display: flex; border: 0; border-radius: 8px; padding: 7px; }
-.email button:hover { background: rgba(128, 128, 128, 0.15); }
-.icon-done, .email button.copied .icon-copy { display: none; }
-.email button.copied .icon-done { display: block; }
+.connect-box.open { clip-path: inset(0 0 0 0 round 12px); opacity: 1; visibility: visible; }
+.logos, .email { display: flex; justify-content: center; align-items: center; height: 44px; padding: 0 14px; }
+.logos { gap: 28px; border-bottom: 1px solid var(--line); }
+.logos a { display: flex; padding: 4px; color: var(--muted); }
+.logos a:hover { color: var(--fg); }
+.email { gap: 10px; font-size: 13px; }
+.email a { position: relative; text-decoration: none; }
+.email button { display: flex; border: 0; padding: 4px; }
+.email.copied a { color: transparent; }
+.email.copied a::after { content: "Copied"; position: absolute; inset: 0; text-align: center; color: var(--fg); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .connect-box, .connect > button::after { transition: none; } }

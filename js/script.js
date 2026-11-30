@@ -78,17 +78,17 @@ connectButton.addEventListener("click", () => setConnect(!connectBox.classList.c
 document.addEventListener("click", (e) => { if (!e.target.closest(".connect")) setConnect(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setConnect(false); });
 
-// Copy the email address; the icon shows a tick for a moment
+// Copy the email address; the address reads "Copied" for a moment
 const copyButton = byId("copy-email");
 let copyTimer;
 copyButton.addEventListener("click", () => {
   if (!navigator.clipboard) return;
   navigator.clipboard.writeText(copyButton.dataset.email).then(() => {
-    copyButton.classList.add("copied");
+    copyButton.parentElement.classList.add("copied");
     byId("copy-status").textContent = "Email copied";
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => {
-      copyButton.classList.remove("copied");
+      copyButton.parentElement.classList.remove("copied");
       byId("copy-status").textContent = "";
     }, 1500);
   }).catch(() => {});
