@@ -66,3 +66,11 @@ button:hover { color: var(--fg); }
 .connect-box a:hover { background: rgba(128, 128, 128, 0.15); }
 @media (prefers-reduced-motion: reduce) { .connect-box, .connect > button::after { transition: none; } }
 .connect-box a svg { display: block; margin: 4px 0; }
+
+/* Email with a copy button beside it */
+.email { display: flex; align-items: center; gap: 2px; }
+.email button { display: flex; border: 0; border-radius: 8px; padding: 8px; }
+.email button:hover { background: rgba(128, 128, 128, 0.15); }
+.icon-done, .email button.copied .icon-copy { display: none; }
+.email button.copied .icon-done { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
