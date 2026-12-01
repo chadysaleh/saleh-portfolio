@@ -15,6 +15,27 @@ function entry(name, detail) {
 
 const byId = (id) => document.getElementById(id);
 
+// A name and grey line that expand on click. The panel slides open and its rows
+// fade in one after another (see .drop in the CSS).
+function dropdown(name, detail, content, rows) {
+  const box = make("div", "item drop");
+  const toggle = make("button", "drop-toggle");
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.append(make("span", "name", name), make("span", "muted", detail));
+  const body = make("div", "drop-body");
+  const clip = make("div");
+  rows.forEach((row, i) => {
+    row.classList.add("drop-row");
+    row.style.setProperty("--i", i);
+  });
+  clip.append(content);
+  body.append(clip);
+  box.append(toggle, body);
+  toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(box.classList.toggle("open"))));
+  return box;
+}
+
 projects.forEach((p) => byId("work-list").append(entry(p.title, p.description)));
 
 // Roles with bullet points open on click
@@ -24,13 +45,10 @@ experience.forEach((job) => {
     byId("experience-list").append(entry(job.role, detail));
     return;
   }
-  const item = make("details", "item");
-  const summary = make("summary");
-  summary.append(make("span", "name", job.role), make("div", "muted", detail));
-  const list = make("ul");
-  job.bullets.forEach((text) => list.append(make("li", "", text)));
-  item.append(summary, list);
-  byId("experience-list").append(item);
+  const rows = job.bullets.map((text) => make("li", "", text));
+  const list = make("ul", "bullets");
+  list.append(...rows);
+  byId("experience-list").append(dropdown(job.role, detail, list, rows));
 });
 
 education.forEach((e) => byId("education-list").append(entry(e.school, e.degree.split(" - ")[1])));
@@ -49,26 +67,13 @@ function certEntry(cert, showIssuer) {
   return item;
 }
 
-// Several certificates from one place, collapsed into a dropdown.
-// The list slides open and its rows fade in one after another (see .cert-set in the CSS).
+// Several certificates from one place, collapsed into a dropdown
 function certDropdown(set) {
-  const box = make("div", "item cert-set");
-  const toggle = make("button", "cert-toggle");
-  toggle.type = "button";
-  toggle.setAttribute("aria-expanded", "false");
+  const rows = set.items.map((cert) => certEntry(cert, false));
+  const list = make("div", "cert-list");
+  list.append(...rows);
   const detail = [set.issuer, set.items.length + " certificates"].filter(Boolean).join(", ");
-  toggle.append(make("span", "name", set.title), make("span", "muted", detail));
-  const body = make("div", "cert-body");
-  const list = make("div");
-  set.items.forEach((cert, i) => {
-    const row = certEntry(cert, false);
-    row.style.setProperty("--i", i);
-    list.append(row);
-  });
-  body.append(list);
-  box.append(toggle, body);
-  toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(box.classList.toggle("open"))));
-  return box;
+  return dropdown(set.title, detail, list, rows);
 }
 
 certificateGroups.forEach((group) => {
