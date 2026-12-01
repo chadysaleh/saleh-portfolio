@@ -133,7 +133,7 @@ const certificateGroups = [
     category: "Finance & Markets",
     items: [
       {
-        title: "Bloomberg Certificates",
+        title: "Bloomberg",
         items: [
           {
             title: "Bloomberg Spreadsheet Analysis",
