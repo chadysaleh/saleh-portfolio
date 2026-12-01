@@ -35,22 +35,33 @@ experience.forEach((job) => {
 
 education.forEach((e) => byId("education-list").append(entry(e.school, e.degree.split(" - ")[1])));
 
+// One certificate; those with a verification link get a clickable title
+function certEntry(cert, showIssuer) {
+  const date = cert.date.replace("Issued ", "");
+  const item = entry(cert.title, [showIssuer && cert.issuer, date].filter(Boolean).join(", "));
+  if (cert.url) {
+    const link = make("a", "", cert.title + "\u00a0↗");
+    link.href = cert.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    item.firstChild.replaceChildren(link);
+  }
+  return item;
+}
+
+// Several certificates from one place, collapsed into a dropdown
+function certDropdown(set) {
+  const item = make("details", "item cert-set");
+  const summary = make("summary");
+  summary.append(make("span", "name", set.title), make("div", "muted", set.items.length + " certificates"));
+  item.append(summary, ...set.items.map((cert) => certEntry(cert, false)));
+  return item;
+}
+
 certificateGroups.forEach((group) => {
   const column = make("div");
   column.append(make("h2", "strong item", group.category));
-  group.items.forEach((cert) => {
-    const date = cert.date.replace("Issued ", "");
-    const item = entry(cert.title, [cert.issuer, date].filter(Boolean).join(", "));
-    // Certificates with a verification link get a clickable title
-    if (cert.url) {
-      const link = make("a", "", cert.title + " ↗");
-      link.href = cert.url;
-      link.target = "_blank";
-      link.rel = "noopener";
-      item.firstChild.replaceChildren(link);
-    }
-    column.append(item);
-  });
+  group.items.forEach((cert) => column.append(cert.items ? certDropdown(cert) : certEntry(cert, true)));
   byId("certificate-list").append(column);
 });
 

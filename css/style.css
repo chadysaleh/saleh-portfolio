@@ -30,6 +30,9 @@ summary .name { text-decoration: underline; text-decoration-color: var(--line); 
 summary:hover .name { text-decoration-color: var(--fg); }
 details ul { color: var(--muted); padding: 8px 0 0 16px; font-size: 13.5px; line-height: 1.65; }
 details li { margin-bottom: 8px; }
+.cert-set .name::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 9px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); }
+.cert-set[open] .name::after { transform: translateY(1px) rotate(225deg); }
+.cert-set .item { margin-top: 0; padding: 12px 0 0 14px; border-left: 1px solid var(--line); }
 
 .block { margin-top: 80px; }
 .certs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 20px; }

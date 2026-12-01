@@ -1,6 +1,7 @@
 // ------------------------------------------------------------------
 // CERTIFICATES — grouped by category.
 // Each item: title, issuer, logo, date, and optional expiry / credentialId / url (verification link).
+// An item with its own "items" list shows as one entry that expands.
 // Edit freely; the Certificates tab is generated from this file.
 // ------------------------------------------------------------------
 
@@ -62,34 +63,47 @@ const certificateGroups = [
         date: "Issued Nov 2025",
         credentialId: "TxXpQzmz2XfRdAj46",
       },
-      {
-        title: "Bloomberg Spreadsheet Analysis",
-        url: "https://portal.bloombergforeducation.com/certificates/G6nbn2Vh9PG8pdboPoFhXCEi",
-        issuer: "Bloomberg",
-        logo: "images/logos/bloomberg.png",
-        date: "Issued Nov 2025",
-        credentialId: "G6nbn2Vh9PG8pdboPoFhXCEi",
-      },
     ],
   },
   {
     category: "Finance & Markets",
     items: [
       {
-        title: "Bloomberg Market Concepts",
-        url: "https://portal.bloombergforeducation.com/certificates/inQ8PdNwyuANxVL6o5XCbXgQ",
-        issuer: "Bloomberg",
-        logo: "images/logos/bloomberg.png",
-        date: "Issued Oct 2025",
-        credentialId: "inQ8PdNwyuANxVL6o5XCbXgQ",
-      },
-      {
-        title: "Bloomberg Finance Fundamentals",
-        url: "https://portal.bloombergforeducation.com/certificates/Lbatj2B9SQsuHLai4Ny3onYw",
-        issuer: "Bloomberg",
-        logo: "images/logos/bloomberg.png",
-        date: "Issued Sep 2025",
-        credentialId: "Lbatj2B9SQsuHLai4Ny3onYw",
+        title: "Bloomberg Certificates",
+        items: [
+          {
+            title: "Bloomberg Spreadsheet Analysis",
+            url: "https://portal.bloombergforeducation.com/certificates/G6nbn2Vh9PG8pdboPoFhXCEi",
+            issuer: "Bloomberg",
+            logo: "images/logos/bloomberg.png",
+            date: "Issued Nov 2025",
+            credentialId: "G6nbn2Vh9PG8pdboPoFhXCEi",
+          },
+          {
+            title: "Bloomberg Market Concepts",
+            url: "https://portal.bloombergforeducation.com/certificates/inQ8PdNwyuANxVL6o5XCbXgQ",
+            issuer: "Bloomberg",
+            logo: "images/logos/bloomberg.png",
+            date: "Issued Oct 2025",
+            credentialId: "inQ8PdNwyuANxVL6o5XCbXgQ",
+          },
+          {
+            title: "Environmental Social Governance",
+            url: "https://portal.bloombergforeducation.com/certificates/SAAuDd364kmG9Qa9RH9F84wE",
+            issuer: "Bloomberg",
+            logo: "images/logos/bloomberg.png",
+            date: "Issued Oct 2025",
+            credentialId: "SAAuDd364kmG9Qa9RH9F84wE",
+          },
+          {
+            title: "Bloomberg Finance Fundamentals",
+            url: "https://portal.bloombergforeducation.com/certificates/Lbatj2B9SQsuHLai4Ny3onYw",
+            issuer: "Bloomberg",
+            logo: "images/logos/bloomberg.png",
+            date: "Issued Sep 2025",
+            credentialId: "Lbatj2B9SQsuHLai4Ny3onYw",
+          },
+        ],
       },
       {
         title: "Investment Foundations® Certificate",
@@ -110,14 +124,6 @@ const certificateGroups = [
   {
     category: "Economics & Sustainability",
     items: [
-      {
-        title: "Environmental Social Governance",
-        url: "https://portal.bloombergforeducation.com/certificates/SAAuDd364kmG9Qa9RH9F84wE",
-        issuer: "Bloomberg",
-        logo: "images/logos/bloomberg.png",
-        date: "Issued Oct 2025",
-        credentialId: "SAAuDd364kmG9Qa9RH9F84wE",
-      },
       {
         title: "Macroeconomic Diagnostics (edX)",
         issuer: "edX",
