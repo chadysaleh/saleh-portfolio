@@ -101,35 +101,6 @@ const certificateGroups = [
     ],
   },
   {
-    category: "Data Science & Quantitative Analysis",
-    items: [
-      {
-        title: "BCG – Data Science",
-        url: "https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/Tcz8gTtprzAS4xSoK_SKZxezskWgmFjRvj9_68c32646f3a1272637021305_1763533711953_completion_certificate.pdf",
-        issuer: "BCG X",
-        logo: "images/logos/bcg.png",
-        date: "Issued Nov 2025",
-        credentialId: "TPJoyC6cEWaaB6Pza",
-      },
-      {
-        title: "Deloitte – Data Analytics",
-        url: "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_68c32646f3a1272637021305_1763530318777_completion_certificate.pdf",
-        issuer: "Deloitte",
-        logo: "images/logos/deloitte.png",
-        date: "Issued Nov 2025",
-        credentialId: "nJNGQduwnFtmHTJgt",
-      },
-      {
-        title: "J.P. Morgan – Quantitative Research",
-        url: "https://www.theforage.com/completion-certificates/Sj7temL583QAYpHXD/bWqaecPDbYAwSDqJy_Sj7temL583QAYpHXD_68c32646f3a1272637021305_1763457614114_completion_certificate.pdf",
-        issuer: "JPMorganChase",
-        logo: "images/logos/jpmorgan.png",
-        date: "Issued Nov 2025",
-        credentialId: "TxXpQzmz2XfRdAj46",
-      },
-    ],
-  },
-  {
     category: "Finance & Markets",
     items: [
       {
