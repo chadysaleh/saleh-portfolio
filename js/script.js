@@ -53,7 +53,7 @@ function certEntry(cert, showIssuer) {
 function certDropdown(set) {
   const item = make("details", "item cert-set");
   const summary = make("summary");
-  summary.append(make("span", "name", set.title), make("div", "muted", set.items.length + " certificates"));
+  summary.append(make("span", "name", set.title), make("div", "muted", [set.issuer, set.items.length + " certificates"].filter(Boolean).join(", ")));
   item.append(summary, ...set.items.map((cert) => certEntry(cert, false)));
   return item;
 }
