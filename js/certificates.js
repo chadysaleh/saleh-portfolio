@@ -101,7 +101,7 @@ const certificateGroups = [
     ],
   },
   {
-    category: "Finance & Markets",
+    category: "Finance & Economics",
     items: [
       {
         title: "Bloomberg",
@@ -154,11 +154,6 @@ const certificateGroups = [
         logo: "images/logos/princeton.png",
         date: "Issued Oct 2025",
       },
-    ],
-  },
-  {
-    category: "Economics & Sustainability",
-    items: [
       {
         title: "Macroeconomic Diagnostics (edX)",
         issuer: "edX",
