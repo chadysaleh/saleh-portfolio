@@ -49,13 +49,26 @@ function certEntry(cert, showIssuer) {
   return item;
 }
 
-// Several certificates from one place, collapsed into a dropdown
+// Several certificates from one place, collapsed into a dropdown.
+// The list slides open and its rows fade in one after another (see .cert-set in the CSS).
 function certDropdown(set) {
-  const item = make("details", "item cert-set");
-  const summary = make("summary");
-  summary.append(make("span", "name", set.title), make("div", "muted", [set.issuer, set.items.length + " certificates"].filter(Boolean).join(", ")));
-  item.append(summary, ...set.items.map((cert) => certEntry(cert, false)));
-  return item;
+  const box = make("div", "item cert-set");
+  const toggle = make("button", "cert-toggle");
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  const detail = [set.issuer, set.items.length + " certificates"].filter(Boolean).join(", ");
+  toggle.append(make("span", "name", set.title), make("span", "muted", detail));
+  const body = make("div", "cert-body");
+  const list = make("div");
+  set.items.forEach((cert, i) => {
+    const row = certEntry(cert, false);
+    row.style.setProperty("--i", i);
+    list.append(row);
+  });
+  body.append(list);
+  box.append(toggle, body);
+  toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(box.classList.toggle("open"))));
+  return box;
 }
 
 certificateGroups.forEach((group) => {
