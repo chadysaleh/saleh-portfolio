@@ -88,6 +88,14 @@ button:hover { color: var(--fg); }
 .connect-box.open > .email { transition-delay: 135ms; }
 .connect-box.open > .resume { transition-delay: 190ms; }
 
+/* Touch screens: keep the iPhone from resizing text in landscape, and give text links a finger-sized hit area without moving anything */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (pointer: coarse) {
+  .cert-list a, .certs .item > div > a { display: inline-block; padding: 9px 0; margin: -9px 0; }
+  .email a, .resume a { padding: 12px 8px; }
+  .email a { margin: 0 -8px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .drop-body, .drop-row, .drop.open .drop-row, .drop-toggle .name::after,
   .connect > button::after, .connect-box, .connect-box > *, .connect-box.open > * { transition: none; }
