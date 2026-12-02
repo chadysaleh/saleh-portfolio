@@ -72,11 +72,12 @@ button:hover { color: var(--fg); }
   transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s, visibility 0.6s;
 }
 .connect-box.open { clip-path: inset(0 0 0 0 round 12px); opacity: 1; visibility: visible; }
-.logos, .email { display: flex; justify-content: center; align-items: center; height: 44px; padding: 0 14px; }
+.logos, .email, .resume { display: flex; justify-content: center; align-items: center; height: 44px; padding: 0 14px; }
 .logos { gap: 28px; border-bottom: 1px solid var(--line); }
 .logos a { display: flex; padding: 4px; color: var(--muted); }
 .logos a:hover { color: var(--fg); }
 .email { gap: 10px; font-size: 13px; }
+.resume { font-size: 13px; border-top: 1px solid var(--line); }
 .email a { position: relative; text-decoration: none; }
 .email button { display: flex; border: 0; padding: 4px; }
 .email.copied a { color: transparent; }
@@ -85,6 +86,7 @@ button:hover { color: var(--fg); }
 .connect-box > * { opacity: 0; transform: translateY(-6px); transition: opacity 0.25s, transform 0.25s; }
 .connect-box.open > * { opacity: 1; transform: none; transition: opacity 0.45s, transform 0.45s; transition-delay: 80ms; }
 .connect-box.open > .email { transition-delay: 135ms; }
+.connect-box.open > .resume { transition-delay: 190ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .drop-body, .drop-row, .drop.open .drop-row, .drop-toggle .name::after,
