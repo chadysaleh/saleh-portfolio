@@ -83,14 +83,14 @@ certificateGroups.forEach((group) => {
   byId("certificate-list").append(column);
 });
 
-// Light / dark button. A choice that differs from the device setting is remembered;
-// choosing the device setting goes back to following it.
+// Light / dark button. Dark is the default; choosing light is remembered,
+// and choosing dark again goes back to the default.
 const root = document.documentElement;
 byId("theme").addEventListener("click", () => {
   const dark = root.classList.toggle("dark");
   try {
-    if (dark === window.matchMedia("(prefers-color-scheme: dark)").matches) localStorage.removeItem("theme");
-    else localStorage.setItem("theme", dark ? "dark" : "light");
+    if (dark) localStorage.removeItem("theme");
+    else localStorage.setItem("theme", "light");
   } catch (e) {}
 });
 
