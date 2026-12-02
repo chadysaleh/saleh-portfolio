@@ -1,5 +1,5 @@
 // ------------------------------------------------------------------
-// WORK — edit this file to change the Work column.
+// WORK — edit this file to change the Projects column.
 //   title       — name of the project
 //   description — short summary
 // ------------------------------------------------------------------

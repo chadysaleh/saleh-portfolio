@@ -1,8 +1,9 @@
 // ------------------------------------------------------------------
 // CERTIFICATES — grouped by category.
-// Each item: title, issuer, logo, date, and optional expiry / credentialId / url (verification link).
+// Each item: title, issuer, date, and optional url (verification link).
+// Fields not shown on the page yet: logo, expiry, credentialId.
 // An item with its own "items" list shows as one entry that expands.
-// Edit freely; the Certificates tab is generated from this file.
+// Edit freely; the Certificates section is generated from this file.
 // ------------------------------------------------------------------
 
 const certificateGroups = [
@@ -105,6 +106,7 @@ const certificateGroups = [
     items: [
       {
         title: "Bloomberg",
+        issuer: "Bloomberg",
         items: [
           {
             title: "Bloomberg Spreadsheet Analysis",

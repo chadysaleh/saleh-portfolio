@@ -1,6 +1,6 @@
 // ------------------------------------------------------------------
-// EDUCATION — each entry: school, logo, degree.
-// Edit freely; the Education tab is generated from this file.
+// EDUCATION — each entry: school, degree (logo is not shown yet).
+// Edit freely; the Study column is generated from this file.
 // ------------------------------------------------------------------
 
 const education = [

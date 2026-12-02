@@ -1,7 +1,8 @@
 // ------------------------------------------------------------------
-// EXPERIENCE — each entry: role, company, type, period, location,
-// and an optional list of bullet points.
-// Edit freely; the Experience tab is generated from this file.
+// EXPERIENCE — each entry: role, company, period, and an optional
+// list of bullet points.
+// Fields not shown on the page yet: logo, type, location.
+// Edit freely; the Experience column is generated from this file.
 // ------------------------------------------------------------------
 
 const experience = [
