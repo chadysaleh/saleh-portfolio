@@ -41,7 +41,86 @@ function dropdown(name, detail, content, rows) {
   return box;
 }
 
-projects.forEach((p) => byId("work-list").append(entry(p.title, p.description)));
+// Screenshot viewer: one dialog shared by every gallery. Arrow keys and the buttons
+// step through the shots, Escape or a click outside the picture closes it.
+const viewer = make("dialog", "viewer");
+viewer.setAttribute("aria-label", "Screenshot viewer");
+const viewerImg = make("img");
+const viewerCaption = make("p", "viewer-caption");
+const viewerPrev = make("button", "viewer-btn", "Previous");
+const viewerNext = make("button", "viewer-btn", "Next");
+const viewerClose = make("button", "viewer-btn", "Close");
+[viewerPrev, viewerNext, viewerClose].forEach((b) => (b.type = "button"));
+const viewerBar = make("div", "viewer-bar");
+viewerBar.append(viewerPrev, viewerCaption, viewerNext, viewerClose);
+viewer.append(viewerImg, viewerBar);
+document.body.append(viewer);
+
+let viewerShots = [];
+let viewerAt = 0;
+function showShot(i) {
+  viewerAt = (i + viewerShots.length) % viewerShots.length;
+  const shot = viewerShots[viewerAt];
+  viewerImg.src = shot.full;
+  viewerImg.alt = shot.caption;
+  viewerCaption.textContent = shot.caption + "  (" + (viewerAt + 1) + " of " + viewerShots.length + ")";
+}
+viewerPrev.addEventListener("click", () => showShot(viewerAt - 1));
+viewerNext.addEventListener("click", () => showShot(viewerAt + 1));
+viewerClose.addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+viewer.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") showShot(viewerAt - 1);
+  if (e.key === "ArrowRight") showShot(viewerAt + 1);
+});
+
+// A project's screenshots: collapsed under the description, grouped by area.
+// Pictures only start loading the first time the section opens.
+function gallery(project) {
+  const all = project.gallery.flatMap((g) => g.shots.map(([file, caption]) => ({ caption, full: project.folder + file, thumb: project.folder + "thumbs/" + file })));
+  const rows = project.gallery.map((group) => {
+    const row = make("div", "shot-group");
+    row.append(make("div", "muted", group.name));
+    const grid = make("div", "shot-grid");
+    group.shots.forEach(([file, caption]) => {
+      const shot = all.find((s) => s.full === project.folder + file);
+      const thumb = make("button", "thumb");
+      thumb.type = "button";
+      thumb.setAttribute("aria-label", "View larger: " + caption);
+      const img = make("img");
+      img.alt = caption;
+      img.width = 800;
+      img.height = 500;
+      img.dataset.src = shot.thumb;
+      thumb.append(img);
+      thumb.addEventListener("click", () => {
+        viewerShots = all;
+        showShot(all.indexOf(shot));
+        viewer.showModal();
+      });
+      grid.append(thumb);
+    });
+    row.append(grid);
+    return row;
+  });
+  const content = make("div", "shots-list");
+  content.append(...rows);
+  const box = dropdown("Screenshots", all.length + " screens", content, rows);
+  box.classList.add("shots");
+  let loaded = false;
+  box.querySelector(".drop-toggle").addEventListener("click", () => {
+    if (loaded) return;
+    loaded = true;
+    box.querySelectorAll("img[data-src]").forEach((img) => (img.src = img.dataset.src));
+  });
+  return box;
+}
+
+projects.forEach((p) => {
+  const item = entry(p.title, p.description);
+  if (p.gallery) item.append(gallery(p));
+  byId("work-list").append(item);
+});
 
 // Roles with bullet points open on click
 experience.forEach((job) => {
