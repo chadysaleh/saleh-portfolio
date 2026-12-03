@@ -41,84 +41,131 @@ function dropdown(name, detail, content, rows) {
   return box;
 }
 
-// Screenshot viewer: one dialog shared by every gallery. Arrow keys and the buttons
-// step through the shots, Escape or a click outside the picture closes it.
-const viewer = make("dialog", "viewer");
-viewer.setAttribute("aria-label", "Screenshot viewer");
-const viewerImg = make("img");
-const viewerCaption = make("p", "viewer-caption");
-const viewerPrev = make("button", "viewer-btn", "Previous");
-const viewerNext = make("button", "viewer-btn", "Next");
-const viewerClose = make("button", "viewer-btn", "Close");
-[viewerPrev, viewerNext, viewerClose].forEach((b) => (b.type = "button"));
-const viewerBar = make("div", "viewer-bar");
-viewerBar.append(viewerPrev, viewerCaption, viewerNext, viewerClose);
-viewer.append(viewerImg, viewerBar);
-document.body.append(viewer);
+// Screenshot gallery: one pop-up shared by every project. Section tabs across the top,
+// the large screenshot in the middle, a strip of thumbnails to jump to any screen.
+// Arrow keys or swiping step through; Escape, the close button or a click outside closes it.
+const gal = {
+  dialog: make("dialog", "gallery"),
+  title: make("h2", "g-title"),
+  tabs: make("div", "g-tabs"),
+  close: make("button", "g-close"),
+  stage: make("div", "g-stage"),
+  img: make("img", "g-img"),
+  prev: make("button", "g-arrow g-prev"),
+  next: make("button", "g-arrow g-next"),
+  caption: make("p", "g-caption"),
+  strip: make("div", "g-strip"),
+  shots: [],
+  at: 0,
+  trigger: null,
+};
+(() => {
+  const g = gal;
+  g.dialog.setAttribute("aria-labelledby", "g-title");
+  g.title.id = "g-title";
+  [g.close, g.prev, g.next].forEach((b) => (b.type = "button"));
+  g.close.setAttribute("aria-label", "Close screenshots");
+  g.close.textContent = "×";
+  g.prev.setAttribute("aria-label", "Previous screenshot");
+  g.next.setAttribute("aria-label", "Next screenshot");
+  g.prev.textContent = "‹";
+  g.next.textContent = "›";
+  g.caption.setAttribute("aria-live", "polite");
+  const head = make("div", "g-head");
+  head.append(g.title, g.close);
+  g.stage.append(g.prev, g.img, g.next);
+  const panel = make("div", "g-panel");
+  panel.append(head, g.tabs, g.stage, g.caption, g.strip);
+  g.dialog.append(panel);
+  document.body.append(g.dialog);
 
-let viewerShots = [];
-let viewerAt = 0;
+  g.prev.addEventListener("click", () => showShot(g.at - 1));
+  g.next.addEventListener("click", () => showShot(g.at + 1));
+  g.close.addEventListener("click", () => g.dialog.close());
+  g.dialog.addEventListener("click", (e) => { if (e.target === g.dialog) g.dialog.close(); });
+  g.dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); showShot(g.at - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); showShot(g.at + 1); }
+  });
+  g.dialog.addEventListener("close", () => {
+    document.documentElement.classList.remove("no-scroll");
+    if (g.trigger) g.trigger.focus();
+  });
+  // Swipe left or right on the picture (touch screens)
+  let startX = null;
+  g.stage.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  g.stage.addEventListener("touchend", (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) showShot(g.at + (dx < 0 ? 1 : -1));
+  });
+})();
+
 function showShot(i) {
-  viewerAt = (i + viewerShots.length) % viewerShots.length;
-  const shot = viewerShots[viewerAt];
-  viewerImg.src = shot.full;
-  viewerImg.alt = shot.caption;
-  viewerCaption.textContent = shot.caption + "  (" + (viewerAt + 1) + " of " + viewerShots.length + ")";
+  const g = gal;
+  g.at = (i + g.shots.length) % g.shots.length;
+  const shot = g.shots[g.at];
+  g.img.src = shot.full;
+  g.img.alt = shot.caption;
+  g.caption.textContent = shot.caption + " · " + (g.at + 1) + " / " + g.shots.length;
+  [...g.tabs.children].forEach((t) => t.setAttribute("aria-current", String(t.dataset.group === shot.group)));
+  [...g.strip.children].forEach((t, n) => t.setAttribute("aria-current", String(n === g.at)));
+  // Keep the current thumbnail and section tab in view (the rows scroll sideways on phones)
+  const centre = (row, el) => row.scrollTo({ left: el.offsetLeft - row.clientWidth / 2 + el.offsetWidth / 2, behavior: "smooth" });
+  centre(g.strip, g.strip.children[g.at]);
+  centre(g.tabs, [...g.tabs.children].find((t) => t.dataset.group === shot.group));
+  // Fetch the neighbours so the next step is instant
+  [g.at - 1, g.at + 1].forEach((n) => { new Image().src = g.shots[(n + g.shots.length) % g.shots.length].full; });
 }
-viewerPrev.addEventListener("click", () => showShot(viewerAt - 1));
-viewerNext.addEventListener("click", () => showShot(viewerAt + 1));
-viewerClose.addEventListener("click", () => viewer.close());
-viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
-viewer.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft") showShot(viewerAt - 1);
-  if (e.key === "ArrowRight") showShot(viewerAt + 1);
-});
 
-// A project's screenshots: collapsed under the description, grouped by area.
-// Pictures only start loading the first time the section opens.
-function gallery(project) {
-  const all = project.gallery.flatMap((g) => g.shots.map(([file, caption]) => ({ caption, full: project.folder + file, thumb: project.folder + "thumbs/" + file })));
-  const rows = project.gallery.map((group) => {
-    const row = make("div", "shot-group");
-    row.append(make("div", "muted", group.name));
-    const grid = make("div", "shot-grid");
-    group.shots.forEach(([file, caption]) => {
-      const shot = all.find((s) => s.full === project.folder + file);
-      const thumb = make("button", "thumb");
-      thumb.type = "button";
-      thumb.setAttribute("aria-label", "View larger: " + caption);
-      const img = make("img");
-      img.alt = caption;
-      img.width = 800;
-      img.height = 500;
-      img.dataset.src = shot.thumb;
-      thumb.append(img);
-      thumb.addEventListener("click", () => {
-        viewerShots = all;
-        showShot(all.indexOf(shot));
-        viewer.showModal();
-      });
-      grid.append(thumb);
-    });
-    row.append(grid);
-    return row;
-  });
-  const content = make("div", "shots-list");
-  content.append(...rows);
-  const box = dropdown("Screenshots", all.length + " screens", content, rows);
-  box.classList.add("shots");
-  let loaded = false;
-  box.querySelector(".drop-toggle").addEventListener("click", () => {
-    if (loaded) return;
-    loaded = true;
-    box.querySelectorAll("img[data-src]").forEach((img) => (img.src = img.dataset.src));
-  });
+function openGallery(project, shots, trigger) {
+  const g = gal;
+  g.shots = shots;
+  g.trigger = trigger;
+  g.title.textContent = project.title;
+  g.tabs.replaceChildren(...project.gallery.map((group) => {
+    const tab = make("button", "g-tab", group.name);
+    tab.type = "button";
+    tab.dataset.group = group.name;
+    tab.addEventListener("click", () => showShot(shots.findIndex((s) => s.group === group.name)));
+    return tab;
+  }));
+  g.strip.replaceChildren(...shots.map((shot, n) => {
+    const thumb = make("button", "g-thumb");
+    thumb.type = "button";
+    thumb.setAttribute("aria-label", "Screenshot " + (n + 1) + ": " + shot.caption);
+    const img = make("img");
+    img.src = shot.thumb;
+    img.alt = "";
+    thumb.append(img);
+    thumb.addEventListener("click", () => showShot(n));
+    return thumb;
+  }));
+  document.documentElement.classList.add("no-scroll");
+  g.dialog.showModal();
+  g.close.focus();
+  showShot(0);
+}
+
+// A project's screenshots: one line under the description that opens the gallery
+function screenshots(project) {
+  const shots = project.gallery.flatMap((group) => group.shots.map(([file, caption]) => ({
+    group: group.name, caption, full: project.folder + file, thumb: project.folder + "thumbs/" + file,
+  })));
+  const button = make("button", "shots-open");
+  button.type = "button";
+  button.setAttribute("aria-haspopup", "dialog");
+  button.append(make("span", "name", "Screenshots"), make("span", "muted", shots.length + " screens"));
+  button.addEventListener("click", () => openGallery(project, shots, button));
+  const box = make("div", "shots");
+  box.append(button);
   return box;
 }
 
 projects.forEach((p) => {
   const item = entry(p.title, p.description);
-  if (p.gallery) item.append(gallery(p));
+  if (p.gallery) item.append(screenshots(p));
   byId("work-list").append(item);
 });
 
