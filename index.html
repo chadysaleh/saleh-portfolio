@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Security: only this site's own files may run or load. The hash allows the small theme script below;
+       if that script is edited, its hash must be updated here or the theme won't apply. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-f4Y6T1jRdyZaU1KY98Z9wzFObp9bRANc7Ox5u/6Q7B4='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Chady Saleh</title>
   <meta name="description" content="Chady Saleh. Building data pipelines, vision workflows, and internal tools that improve operations." />
   <link rel="canonical" href="https://chady.ae/" />
@@ -38,10 +42,8 @@
       document.documentElement.classList.toggle("dark", saved !== "light");
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=16" />
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css?v=17" />
 </head>
 <body>
   <main>
