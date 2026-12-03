@@ -19,6 +19,6 @@ const projects = [
   },
   {
     title: "Medad Holding",
-    description: "Bank statement analysis and credit risk with Llama 3 on Groq, plus four venture models for the UAE market.",
+    description: "An AI decision-support platform that gives a CIO and their stakeholders one trusted place to turn financial documents, regulatory libraries and market data into cited, auditable insight. It covers document Q&A, credit risk analysis, UAE compliance search, market analytics and an automated daily CIO briefing. Built on Streamlit, Qdrant, BGE embeddings and open-weight LLMs.",
   },
 ];
