@@ -171,15 +171,39 @@ function demoLink(project) {
   return link;
 }
 
+// A company with two projects: click the name to open both, like the Experience list.
+// The first has the description and Screenshots; the second the extra paragraph and Live demo.
+function projectDrop(p) {
+  const first = make("div", "proj");
+  first.append(make("div", "muted", p.description));
+  if (p.gallery) {
+    const row = make("div", "shots");
+    row.append(screenshots(p));
+    first.append(row);
+  }
+  const second = make("div", "proj");
+  second.append(make("div", "muted", p.extra));
+  if (p.demo) {
+    const row = make("div", "shots");
+    row.append(demoLink(p));
+    second.append(row);
+  }
+  const list = make("div");
+  list.append(first, second);
+  return dropdown(p.title, "2 projects", list, [first, second]);
+}
+
 projects.forEach((p) => {
+  if (p.extra) {
+    byId("work-list").append(projectDrop(p));
+    return;
+  }
   const item = entry(p.title, p.description);
-  // Screenshots belong to the first description; the extra paragraph and the live demo are a second project
   if (p.gallery) {
     const row = make("div", "shots");
     row.append(screenshots(p));
     item.append(row);
   }
-  if (p.extra) item.append(make("div", "muted more", p.extra));
   if (p.demo) {
     const row = make("div", "shots");
     row.append(demoLink(p));
