@@ -173,11 +173,16 @@ function demoLink(project) {
 
 projects.forEach((p) => {
   const item = entry(p.title, p.description);
-  if (p.extra) item.append(make("div", "muted more", p.extra));
-  if (p.demo || p.gallery) {
+  // Screenshots belong to the first description; the extra paragraph and the live demo are a second project
+  if (p.gallery) {
     const row = make("div", "shots");
-    if (p.demo) row.append(demoLink(p));
-    if (p.gallery) row.append(screenshots(p));
+    row.append(screenshots(p));
+    item.append(row);
+  }
+  if (p.extra) item.append(make("div", "muted more", p.extra));
+  if (p.demo) {
+    const row = make("div", "shots");
+    row.append(demoLink(p));
     item.append(row);
   }
   byId("work-list").append(item);

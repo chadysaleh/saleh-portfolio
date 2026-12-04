@@ -20,7 +20,8 @@ const projects = [
   {
     title: "Medad Holding",
     description: "An AI decision-support platform that gives a CIO and their stakeholders one trusted place to turn financial documents, regulatory libraries and market data into cited, auditable insight. It covers document Q&A, credit risk analysis, UAE compliance search, market analytics and an automated daily CIO briefing. Built on Streamlit, Qdrant, BGE embeddings and open-weight LLMs.",
-    // Optional second paragraph, shown under the description.
+    // Optional second project under the same company: a paragraph, then its live demo.
+    // Order on the page: description, Screenshots, extra paragraph, Live demo.
     extra: "ACE Analytics Control Center: Built and deployed a live building-health dashboard in Python/Streamlit that tracks air quality, occupancy and outdoor dust across 13 rooms. It shows facility teams which rooms need attention before occupants feel it, and it triggers automated alerts and work orders so problems get fixed faster than with manual checks.",
     // Optional live app, shown as "Live demo" next to Screenshots.
     demo: "https://medad-ace.streamlit.app/",
