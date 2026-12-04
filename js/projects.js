@@ -20,8 +20,6 @@ const projects = [
   {
     title: "Medad Holding",
     description: "An AI decision-support platform that gives a CIO and their stakeholders one trusted place to turn financial documents, regulatory libraries and market data into cited, auditable insight. It covers document Q&A, credit risk analysis, UAE compliance search, market analytics and an automated daily CIO briefing. Built on Streamlit, Qdrant, BGE embeddings and open-weight LLMs.",
-    // Optional live app, shown as "Live demo" under the description.
-    demo: "https://medad-ace.streamlit.app/",
     // Optional screenshots: files live in images/<folder>/ with a smaller copy in thumbs/.
     folder: "images/medad/",
     gallery: [
@@ -50,5 +48,11 @@ const projects = [
         ["14-tech-stack.png", "How the platform is built"],
       ] },
     ],
+  },
+  {
+    title: "Medad ACE",
+    description: "An AI decision-support platform that gives a CIO and their stakeholders one trusted place to turn financial documents, regulatory libraries and market data into cited, auditable insight. It covers document Q&A, credit risk analysis, UAE compliance search, market analytics and an automated daily CIO briefing. Built on Streamlit, Qdrant, BGE embeddings and open-weight LLMs.",
+    // Optional live app, shown as "Live demo" under the description.
+    demo: "https://medad-ace.streamlit.app/",
   },
 ];
