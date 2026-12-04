@@ -104,6 +104,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 
 /* Project screenshots: one line under the description that opens a pop-up gallery */
+.more { margin-top: 12px; }
 .shots { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 40px; }
 .shots-open, .shots-link { display: block; border: 0; border-radius: 0; padding: 0; text-align: left; color: var(--fg); line-height: inherit; text-decoration: none; }
 .shots-open:hover, .shots-link:hover { color: var(--fg); }

@@ -173,6 +173,7 @@ function demoLink(project) {
 
 projects.forEach((p) => {
   const item = entry(p.title, p.description);
+  if (p.extra) item.append(make("div", "muted more", p.extra));
   if (p.demo || p.gallery) {
     const row = make("div", "shots");
     if (p.demo) row.append(demoLink(p));
