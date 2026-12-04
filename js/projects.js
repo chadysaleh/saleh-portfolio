@@ -11,7 +11,8 @@ const projects = [
   },
   {
     title: "Eurocomp Garage",
-    description: "Photo-based vehicle intake with Claude Vision, search across 11 parts distributors and repair order autofill through an MCP server.",
+    // A bulleted list instead of a paragraph
+    items: ["Eurocomp Tools", "Eurocomp Analytics Dashboard", "Eurocomp Garage OS"],
   },
   {
     title: "Cleveland Clinic",

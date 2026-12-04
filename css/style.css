@@ -104,6 +104,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 
 /* Project screenshots: one line under the description that opens a pop-up gallery */
+.proj-list { padding-left: 18px; }
 .proj { padding-top: 12px; }
 .proj + .proj { padding-top: 26px; }
 .shots { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 40px; }
