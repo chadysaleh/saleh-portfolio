@@ -158,14 +158,27 @@ function screenshots(project) {
   button.setAttribute("aria-haspopup", "dialog");
   button.append(make("span", "name", "Screenshots"), make("span", "muted", shots.length + " screens"));
   button.addEventListener("click", () => openGallery(project, shots, button));
-  const box = make("div", "shots");
-  box.append(button);
-  return box;
+  return button;
+}
+
+// A link to the running app, opened in a new tab
+function demoLink(project) {
+  const link = make("a", "shots-link");
+  link.href = project.demo;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.append(make("span", "name", "Live demo"), make("span", "sr-only", " (opens in a new tab)"), make("span", "muted", "Try the app"));
+  return link;
 }
 
 projects.forEach((p) => {
   const item = entry(p.title, p.description);
-  if (p.gallery) item.append(screenshots(p));
+  if (p.demo || p.gallery) {
+    const row = make("div", "shots");
+    if (p.demo) row.append(demoLink(p));
+    if (p.gallery) row.append(screenshots(p));
+    item.append(row);
+  }
   byId("work-list").append(item);
 });
 
