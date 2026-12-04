@@ -167,7 +167,7 @@ function demoLink(project) {
   link.href = project.demo;
   link.target = "_blank";
   link.rel = "noopener";
-  link.append(make("span", "name", "Live demo"), make("span", "sr-only", " (opens in a new tab)"), make("span", "muted", "Try the app"));
+  link.append(make("span", "name", "Live demo"), make("span", "sr-only", " (opens in a new tab)"));
   return link;
 }
 
