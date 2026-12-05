@@ -254,7 +254,7 @@ function boardEntry(p) {
   const open = make("button", "shots-open");
   open.type = "button";
   open.setAttribute("aria-haspopup", "dialog");
-  open.append(make("span", "name", p.title), make("span", "muted", p.items.length + " projects"));
+  open.append(make("span", "name", p.title), make("span", "muted", p.items.length + (p.items.length === 1 ? " project" : " projects")));
   heading.append(open);
   item.append(heading);
   open.addEventListener("click", () => { document.documentElement.classList.add("no-scroll"); dialog.showModal(); close.focus(); });
