@@ -55,7 +55,7 @@ const experience = [
     period: "Dec 2025 - Apr 2026 · 5 mos",
     location: "Abu Dhabi Emirate, United Arab Emirates · Hybrid",
     bullets: [
-      "Developed a post-operative sepsis risk platform that reads clinical documents with an LLM (Cerebras cloud or on-device Ollama) and verifies every extracted finding against its source quote. The system scores risk with deterministic NEWS2, SIRS, qSOFA and Sepsis-3 rules, giving clinicians accurate, evidence-based diagnostic support; 12/12 risk levels were correct on a graded evaluation set.",
+      "Developed a HIPAA-compliant post-operative sepsis risk platform that reads medical PDFs with an LLM (Cerebras cloud or on-device Ollama) and verifies every extracted finding against its source quote to prevent hallucinations. The system scores risk with deterministic NEWS2, SIRS, qSOFA and Sepsis-3 rules, giving clinicians accurate, evidence-based diagnostic support; 12/12 risk levels were correct on a graded evaluation set.",
     ],
   },
 ];
