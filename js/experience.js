@@ -24,18 +24,6 @@ const experience = [
     ],
   },
   {
-    role: "AI, Data & Prototype Development Intern",
-    company: "Medad Holding LLC",
-    logo: "images/logos/medad.png",
-    type: "Internship",
-    period: "Dec 2025 - Jun 2026 · 7 mos",
-    location: "Dubai, United Arab Emirates · Hybrid",
-    bullets: [
-      "Full-Stack AI Finance Platform: Built a platform utilizing Llama 3/Groq for automated bank statement analysis and credit risk. Integrated quantitative toolsets (DCF, WACC, Sensitivity Analysis) and portfolio management features using Pandas/Yahoo Finance and automation.",
-      "Developed 4 end-to-end ventures for the UAE market: Created full-stack business models for ACE Analytics (IoT PropTech), ExpatCred (FinTech), SilverCare (HealthTech), and SettleUAE (Concierge Marketplace). ACE Analytics: Designed a 4-layer IoT stack with a proprietary \"Brain Power Index\" (BPI) to quantify the ROI of air quality on human productivity in commercial spaces.",
-    ],
-  },
-  {
     role: "AI Product Manager",
     company: "Imagen Dental Partners",
     logo: "images/logos/imagen.png",
@@ -45,6 +33,18 @@ const experience = [
     bullets: [
       "Developed a Snowflake Cortex AI 3-agent pipeline analyzing 1.6M+ billing records across 100+ practices to automate anomaly detection, uncovering $17.4M in underpriced revenue opportunities.",
       "Built a Streamlit dashboard providing RCM teams with evidence-backed action lists to replace manual audits and drive contract renegotiations.",
+    ],
+  },
+  {
+    role: "AI, Data & Prototype Development Intern",
+    company: "Medad Holding LLC",
+    logo: "images/logos/medad.png",
+    type: "Internship",
+    period: "Dec 2025 - Jun 2026 · 7 mos",
+    location: "Dubai, United Arab Emirates · Hybrid",
+    bullets: [
+      "Full-Stack AI Finance Platform: Built a platform utilizing Llama 3/Groq for automated bank statement analysis and credit risk. Integrated quantitative toolsets (DCF, WACC, Sensitivity Analysis) and portfolio management features using Pandas/Yahoo Finance and automation.",
+      "Developed 4 end-to-end ventures for the UAE market: Created full-stack business models for ACE Analytics (IoT PropTech), ExpatCred (FinTech), SilverCare (HealthTech), and SettleUAE (Concierge Marketplace). ACE Analytics: Designed a 4-layer IoT stack with a proprietary \"Brain Power Index\" (BPI) to quantify the ROI of air quality on human productivity in commercial spaces.",
     ],
   },
   {
