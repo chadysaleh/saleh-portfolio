@@ -7,7 +7,21 @@
 const projects = [
   {
     title: "Imagen Dental",
-    description: "A 3-agent Snowflake Cortex pipeline over 1.6M+ billing records across 100+ practices, with a Streamlit dashboard for revenue cycle teams.",
+    even: true,
+    items: [
+      { name: "RCM Pricing Anomaly Platform",
+        summary: "A 3-agent Snowflake Cortex pipeline over 1.6M+ billing records across 100+ practices, with a Streamlit dashboard for revenue cycle teams.",
+        folder: "images/imagen/",
+        preview: ["01-top-opportunities.png", "02-monthly-trends.png", "03-state-and-payer.png"], // small look-only teasers beside Screenshots
+        gallery: [
+          { name: "Revenue opportunity", shots: [
+            ["01-top-opportunities.png", "Top revenue opportunities by practice, procedure and payer"],
+            ["02-monthly-trends.png", "Revenue opportunity by month"],
+            ["03-state-and-payer.png", "Revenue opportunity by state and by payer"],
+          ] },
+        ],
+      },
+    ],
   },
   {
     title: "Eurocomp Garage",
