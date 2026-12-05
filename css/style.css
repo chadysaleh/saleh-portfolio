@@ -119,11 +119,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .shots-open .muted, .shots-link .muted { display: block; }
 .no-scroll { overflow: hidden; }
 
-.gallery { border: 0; padding: 0; margin: auto; background: transparent; color: var(--fg); width: min(1120px, 94vw); max-width: 94vw; max-height: 94vh; overflow: visible; }
+.gallery { border: 0; padding: 0; margin: auto; background: transparent; color: var(--fg); width: 80vw; max-width: 94vw; max-height: 94vh; overflow: visible; }
 .gallery::backdrop { background: rgba(0, 0, 0, 0.72); }
 .gallery[open] { animation: gallery-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes gallery-in { from { opacity: 0; transform: translateY(8px) scale(0.99); } to { opacity: 1; transform: none; } }
-.g-panel { display: flex; flex-direction: column; gap: 14px; height: min(860px, 94vh); padding: 18px 20px 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); }
+.g-panel { display: flex; flex-direction: column; gap: 14px; height: 80vh; padding: 18px 20px 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); }
 .g-head { display: flex; justify-content: space-between; align-items: center; }
 .g-title { font-size: 15px; font-weight: 500; color: var(--fg); }
 .g-close { border: 0; padding: 0 6px; font-size: 24px; line-height: 1; color: var(--muted); }
@@ -147,6 +147,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 /* Phones: the picture sets the height, arrows sit smaller, swipe works too */
 @media (max-width: 760px) {
+  .gallery { width: 94vw; }
   .g-panel { height: auto; padding: 14px 14px 12px; gap: 12px; }
   .g-img { max-height: 62vh; }
   .g-arrow { width: 32px; height: 32px; font-size: 20px; }
