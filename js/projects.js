@@ -14,7 +14,30 @@ const projects = [
     // A bulleted list instead of a paragraph. An item can be plain text, or { name, folder, gallery }
     // to get a Screenshots link (same format as Medad below). Customer names, phones and VINs are blurred in the images.
     items: [
-      { name: "Eurocomp Tools", folder: "images/eurocomp/", gallery: [
+      { name: "Eurocomp Tools",
+        tagline: "An AI-powered operations platform for Eurocomp Garage",
+        summary: "Eurocomp Garage is a European performance and collision shop that runs on Shopmonkey. Daily work was spread across supplier websites, spreadsheets, phone logs and manual data entry. I designed and built Eurocomp Tools, one web platform that brings the shop's workflows together. It connects to live shop data through a custom integration I built on Cloudflare.",
+        sections: [
+          { heading: "What it does", list: [
+            "Vehicle Intake: checks a repair order and fills in intake details for each car.",
+            "Follow-ups: a Kanban board of open repair orders that combines Shopmonkey messages with call and text history from the shop's phone system. Customers who need a follow-up are flagged automatically.",
+            "Stage Packages: adds Stage 1, 2 and 3 performance packages (tunes, ECU unlocks, bolt-ons) to repair orders in a few clicks.",
+            "Parts Search: searches a part number across 13+ parts suppliers at once.",
+            "Parts Counter and Autofill: turns dealer invoices and insurance collision estimates into priced part and labor lines on a repair order, which removes hours of manual entry.",
+            "Inventory: syncs fluids, oil filters and back-shelf stock from Shopmonkey and flags low stock.",
+            "Billing: reviews repair-order totals and card-processing fees before checkout.",
+            "Service Intervals: a retention call list that finds customers due for an oil service. It estimates current mileage from past visits and applies shorter intervals for tuned BMWs on pump gas or E85.",
+            "Built-in documentation, dark mode, and a one-click Redact mode that blurs customer details for screen sharing.",
+          ] },
+          { heading: "How it's built", list: [
+            "A single-page web app with a custom design system, built as a Claude artifact with a shared database and live connector calls.",
+            "A custom MCP server on Cloudflare Workers that gives the platform and Claude access to Shopmonkey through 13 tools. It runs within Cloudflare's free-tier request limits.",
+            "A Claude skill that reads supplier invoices and insurance estimates and posts the line items to Shopmonkey.",
+            "Tested with automated browser tests, and changes ship continuously from feedback on the shop floor.",
+          ] },
+          { heading: "Impact", text: "The shop's parts, intake, billing and customer-retention work now happens in one place. Data entry is faster and more consistent, and the service manager has a call list of customers to bring back in." },
+        ],
+        folder: "images/eurocomp/", gallery: [
         { name: "Cars and customers", shots: [
           ["01-vehicle-intake.png", "Vehicle intake from photos"],
           ["02-follow-ups.png", "Follow-up board for customers not contacted"],

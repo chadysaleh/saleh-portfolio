@@ -193,24 +193,52 @@ function projectDrop(p) {
   return dropdown(p.title, "2 projects", list, [first, second]);
 }
 
+// A company with several named projects: click the company to open the list, then click a
+// project that has a write-up to open its panel (summary, Screenshots, sections).
+function itemsDrop(p) {
+  const rows = p.items.map((it) => {
+    if (typeof it === "string") {
+      const plain = make("div", "item");
+      plain.append(make("h3", "title", it));
+      return plain;
+    }
+    const body = make("div", "nest");
+    const parts = [];
+    const add = (node) => { parts.push(node); body.append(node); };
+    if (it.summary) add(make("div", "muted proj", it.summary));
+    if (it.gallery) {
+      const row = make("div", "shots");
+      row.append(screenshots({ title: it.name, folder: it.folder, gallery: it.gallery }));
+      add(row);
+    }
+    (it.sections || []).forEach((s) => {
+      const block = make("div", "proj");
+      block.append(make("div", "proj-head", s.heading));
+      if (s.text) block.append(make("div", "muted", s.text));
+      if (s.list) {
+        const ul = make("ul", "bullets");
+        ul.append(...s.list.map((t) => make("li", "", t)));
+        block.append(ul);
+      }
+      add(block);
+    });
+    return dropdown(it.name, it.tagline, body, parts);
+  });
+  const list = make("div", "nest");
+  list.append(...rows);
+  return dropdown(p.title, p.items.length + " projects", list, rows);
+}
+
 projects.forEach((p) => {
+  if (p.items) {
+    byId("work-list").append(itemsDrop(p));
+    return;
+  }
   if (p.extra) {
     byId("work-list").append(projectDrop(p));
     return;
   }
   const item = entry(p.title, p.description);
-  if (p.items) {
-    const list = make("ul", "muted proj-list");
-    list.append(...p.items.map((it) => {
-      if (typeof it === "string") return make("li", "", it);
-      const li = make("li", "", it.name);
-      const row = make("div", "shots");
-      row.append(screenshots({ title: it.name, folder: it.folder, gallery: it.gallery }));
-      li.append(row);
-      return li;
-    }));
-    item.lastChild.replaceWith(list);
-  }
   if (p.gallery) {
     const row = make("div", "shots");
     row.append(screenshots(p));

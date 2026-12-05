@@ -104,7 +104,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 
 /* Project screenshots: one line under the description that opens a pop-up gallery */
-.proj-list { padding-left: 18px; }
+.nest > .item:first-child { margin-top: 14px; }
+.nest > .shots:first-child { margin-top: 14px; }
+.proj-head { color: var(--fg); margin-top: 22px; }
+.proj-head + .bullets { padding-top: 4px; }
 .proj { padding-top: 12px; }
 .proj + .proj { padding-top: 26px; }
 .shots { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 40px; }
