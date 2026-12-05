@@ -102,7 +102,7 @@ const certificateGroups = [
     ],
   },
   {
-    category: "Finance & Economics",
+    category: "Finance",
     items: [
       {
         title: "Bloomberg",
