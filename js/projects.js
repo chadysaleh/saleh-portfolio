@@ -70,6 +70,18 @@ const projects = [
     title: "Cleveland Clinic",
     description: "A post-operative sepsis risk platform that reads clinical documents with an LLM (Cerebras cloud or on-device Ollama), verifies every extracted finding against its source quote, and scores risk with deterministic NEWS2, SIRS, qSOFA and Sepsis-3 rules; 12/12 risk levels correct on a graded evaluation set.",
     demo: "https://postop-sepsis-risk.streamlit.app",
+    folder: "images/sepsis/",
+    gallery: [
+      { name: "Online AI (Cerebras)", shots: [
+        ["01-online-processing.png", "Reading the clinical document with the online model"],
+        ["02-online-result.png", "Extracted findings and risk assessment"],
+        ["03-online-graph.png", "Sepsis risk over time"],
+      ] },
+      { name: "Local AI (Ollama)", shots: [
+        ["04-local-processing.png", "The same analysis running on-device"],
+        ["05-local-result.png", "Local model result"],
+      ] },
+    ],
   },
   {
     title: "Medad Holding",
