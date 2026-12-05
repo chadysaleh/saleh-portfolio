@@ -237,6 +237,9 @@ function boardEntry(p) {
     body.id = "k-" + ++dropCount;
     toggle.setAttribute("aria-controls", body.id);
     toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(card.classList.toggle("open"))));
+    // Open from the start: fewer clicks. Each card can still be collapsed.
+    card.classList.add("open");
+    toggle.setAttribute("aria-expanded", "true");
     card.append(toggle, body);
     return card;
   });
