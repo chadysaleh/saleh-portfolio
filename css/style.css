@@ -26,7 +26,7 @@ a:hover { text-decoration-color: var(--fg); }
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 .muted { color: var(--muted); }
 
-.columns { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) max-content; gap: 48px; margin-top: 72px; align-items: start; }
+.columns { display: grid; grid-template-columns: max-content minmax(0, 330px) max-content; justify-content: space-between; gap: 48px; margin-top: 72px; align-items: start; }
 .item { margin-top: 26px; }
 /* Expanding lists (roles and grouped certificates): slide open, then rows fade in one by one */
 .drop-toggle { display: block; border: 0; border-radius: 0; padding: 0; text-align: left; color: var(--fg); line-height: inherit; }
