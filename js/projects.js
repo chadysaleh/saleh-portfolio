@@ -79,6 +79,7 @@ const projects = [
       { name: "C-Suite Decision-Support Platform",
         summary: "An AI decision-support platform that gives the C-suite and its stakeholders one trusted place to turn financial documents, regulatory libraries and market data into cited, auditable insight. It covers document Q&A, credit risk analysis, UAE compliance search, market analytics and an automated daily C-suite briefing. Built on Streamlit, Qdrant, BGE embeddings and open-weight LLMs.",
         folder: "images/medad/",
+        preview: ["01-document-summary.png", "03-credit-analysis.png", "09-analytics-overview.png"], // small look-only teasers beside Screenshots
       gallery: [
         { name: "Document intelligence", shots: [
           ["01-document-summary.png", "Executive summary of a sample bank statement"],

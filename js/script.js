@@ -203,6 +203,20 @@ function boardEntry(p) {
       const row = make("div", "shots");
       row.append(screenshots({ title: it.name, folder: it.folder, gallery: it.gallery }));
       body.append(row);
+      // A few small, non-clickable previews to tempt a click on Screenshots
+      if (it.preview) {
+        const strip = make("div", "previews");
+        strip.setAttribute("aria-hidden", "true");
+        it.preview.forEach((file) => {
+          const img = make("img");
+          img.src = it.folder + "thumbs/" + file;
+          img.alt = "";
+          img.loading = "lazy";
+          img.draggable = false;
+          strip.append(img);
+        });
+        row.append(strip);
+      }
     }
     if (it.demo) {
       const row = make("div", "shots");
