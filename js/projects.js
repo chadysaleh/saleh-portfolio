@@ -31,7 +31,7 @@ const projects = [
           ] },
           { heading: "How it's built", list: [
             "A single-page web app with a custom design system, built as a Claude artifact with a shared database and live connector calls.",
-            "A custom MCP server on Cloudflare Workers that gives the platform and Claude access to Shopmonkey through 13 tools. It runs within Cloudflare's free-tier request limits.",
+            "A custom MCP server on Cloudflare Workers that gives the platform and Claude access to Shopmonkey through 13 tools.",
             "A Claude skill that reads supplier invoices and insurance estimates and posts the line items to Shopmonkey.",
             "Tested with automated browser tests, and changes ship continuously from feedback on the shop floor.",
           ] },
