@@ -12,6 +12,6 @@ const education = [
   {
     school: "University of Arizona",
     logo: "images/logos/arizona.png",
-    degree: "Bachelor of Science - BS, Economics · 2025",
+    degree: "Bachelor of Science - BS, Economics · May 2025",
   },
 ];
