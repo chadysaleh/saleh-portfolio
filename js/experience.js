@@ -55,7 +55,7 @@ const experience = [
     period: "Dec 2025 - Apr 2026 · 5 mos",
     location: "Abu Dhabi Emirate, United Arab Emirates · Hybrid",
     bullets: [
-      "Developed a HIPAA-compliant RAG platform using Haystack 2.0 and Gemini 2.0 Flash to predict post-operative sepsis risk from medical PDFs. The system delivers evidence-based risk assessments grounded in SIRS/qSOFA frameworks providing clinicians with accurate and diagnostic support.",
+      "Developed a post-operative sepsis risk platform that reads clinical documents with an LLM (Cerebras cloud or on-device Ollama) and verifies every extracted finding against its source quote. The system scores risk with deterministic NEWS2, SIRS, qSOFA and Sepsis-3 rules, giving clinicians accurate, evidence-based diagnostic support; 12/12 risk levels were correct on a graded evaluation set.",
     ],
   },
 ];
