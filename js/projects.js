@@ -11,8 +11,37 @@ const projects = [
   },
   {
     title: "Eurocomp Garage",
-    // A bulleted list instead of a paragraph
-    items: ["Eurocomp Tools", "Eurocomp Analytics Dashboard", "Eurocomp Garage OS"],
+    // A bulleted list instead of a paragraph. An item can be plain text, or { name, folder, gallery }
+    // to get a Screenshots link (same format as Medad below). Customer names, phones and VINs are blurred in the images.
+    items: [
+      { name: "Eurocomp Tools", folder: "images/eurocomp/", gallery: [
+        { name: "Cars and customers", shots: [
+          ["01-vehicle-intake.png", "Vehicle intake from photos"],
+          ["02-follow-ups.png", "Follow-up board for customers not contacted"],
+          ["03-stage-packages.png", "Stage package quotes built from past jobs"],
+        ] },
+        { name: "Parts", shots: [
+          ["04-parts-search.png", "One part number searched across suppliers"],
+          ["05-parts-counter.png", "Job parts list with past repairs"],
+          ["06-autofill.png", "Repair order autofill from invoices and estimates"],
+        ] },
+        { name: "Inventory", shots: [
+          ["07-inventory-fluids.png", "Fluid stock with low-stock alerts"],
+          ["08-inventory-oil-filters.png", "Oil filter stock"],
+          ["09-inventory-all-parts.png", "Every part, searchable and filterable"],
+          ["10-inventory-back-shelf.png", "Back-shelf inventory with add by photo"],
+        ] },
+        { name: "Checkout and retention", shots: [
+          ["11-billing.png", "Card fee added to a repair order"],
+          ["12-service-intervals.png", "Oil-service customers coming due"],
+        ] },
+        { name: "Documentation", shots: [
+          ["13-documentation.png", "Built-in documentation"],
+        ] },
+      ] },
+      "Eurocomp Analytics Dashboard",
+      "Eurocomp Garage OS",
+    ],
   },
   {
     title: "Cleveland Clinic",

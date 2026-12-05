@@ -201,7 +201,14 @@ projects.forEach((p) => {
   const item = entry(p.title, p.description);
   if (p.items) {
     const list = make("ul", "muted proj-list");
-    list.append(...p.items.map((text) => make("li", "", text)));
+    list.append(...p.items.map((it) => {
+      if (typeof it === "string") return make("li", "", it);
+      const li = make("li", "", it.name);
+      const row = make("div", "shots");
+      row.append(screenshots({ title: it.name, folder: it.folder, gallery: it.gallery }));
+      li.append(row);
+      return li;
+    }));
     item.lastChild.replaceWith(list);
   }
   if (p.gallery) {
