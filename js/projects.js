@@ -6,28 +6,6 @@
 
 const projects = [
   {
-    title: "Imagen Dental",
-    even: true,
-    items: [
-      { name: "RCM Pricing Anomaly Platform",
-        summary: "A 3-agent Snowflake Cortex pipeline over 1.6M+ billing records across 100+ practices that detects procedure pricing anomalies at the city, state and region level, so revenue cycle teams can maximize revenue for each practice.",
-        folder: "images/imagen/",
-        docs: [
-          { name: "Research poster", file: "images/imagen/research-poster.pdf" },
-          { name: "Final project report", file: "images/imagen/final-project-report.pdf" },
-        ],
-        preview: ["01-top-opportunities.png", "02-monthly-trends.png", "03-state-and-payer.png"], // small look-only teasers beside Screenshots
-        gallery: [
-          { name: "Revenue opportunity", shots: [
-            ["01-top-opportunities.png", "Top revenue opportunities by practice, procedure and payer"],
-            ["02-monthly-trends.png", "Revenue opportunity by month"],
-            ["03-state-and-payer.png", "Revenue opportunity by state and by payer"],
-          ] },
-        ],
-      },
-    ],
-  },
-  {
     title: "Eurocomp Garage",
     // A bulleted list instead of a paragraph. An item can be plain text, or { name, folder, gallery }
     // to get a Screenshots link (same format as Medad below). Customer names, phones and VINs are blurred in the images.
@@ -85,23 +63,22 @@ const projects = [
     ],
   },
   {
-    title: "Cleveland Clinic",
+    title: "Imagen Dental",
     even: true,
     items: [
-      { name: "Post-operative Sepsis Risk Platform",
-        summary: "A post-operative sepsis risk platform that reads clinical documents with an LLM (Cerebras cloud or on-device Ollama), verifies every extracted finding against its source quote, and scores risk with deterministic NEWS2, SIRS, qSOFA and Sepsis-3 rules; 12/12 risk levels correct on a graded evaluation set.",
-        demo: "https://postop-sepsis-risk.streamlit.app",
-        folder: "images/sepsis/",
-        preview: ["02-online-result.png", "03-online-graph.png", "05-local-result.png"], // small look-only teasers beside Screenshots
+      { name: "RCM Pricing Anomaly Platform",
+        summary: "A 3-agent Snowflake Cortex pipeline over 1.6M+ billing records across 100+ practices that detects procedure pricing anomalies at the city, state and region level, so revenue cycle teams can maximize revenue for each practice.",
+        folder: "images/imagen/",
+        docs: [
+          { name: "Research poster", file: "images/imagen/research-poster.pdf" },
+          { name: "Final project report", file: "images/imagen/final-project-report.pdf" },
+        ],
+        preview: ["01-top-opportunities.png", "02-monthly-trends.png", "03-state-and-payer.png"], // small look-only teasers beside Screenshots
         gallery: [
-          { name: "Online AI (Cerebras)", shots: [
-            ["01-online-processing.png", "Reading the clinical document with the online model"],
-            ["02-online-result.png", "Extracted findings and risk assessment"],
-            ["03-online-graph.png", "Sepsis risk over time"],
-          ] },
-          { name: "Local AI (Ollama)", shots: [
-            ["04-local-processing.png", "The same analysis running on-device"],
-            ["05-local-result.png", "Local model result"],
+          { name: "Revenue opportunity", shots: [
+            ["01-top-opportunities.png", "Top revenue opportunities by practice, procedure and payer"],
+            ["02-monthly-trends.png", "Revenue opportunity by month"],
+            ["03-state-and-payer.png", "Revenue opportunity by state and by payer"],
           ] },
         ],
       },
@@ -158,6 +135,29 @@ const projects = [
           ] },
           { name: "Documentation", shots: [
             ["03-documentation.png", "Built-in guide to tabs, sensors and automation rules"],
+          ] },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Cleveland Clinic",
+    even: true,
+    items: [
+      { name: "Post-operative Sepsis Risk Platform",
+        summary: "A post-operative sepsis risk platform that reads clinical documents with an LLM (Cerebras cloud or on-device Ollama), verifies every extracted finding against its source quote, and scores risk with deterministic NEWS2, SIRS, qSOFA and Sepsis-3 rules; 12/12 risk levels correct on a graded evaluation set.",
+        demo: "https://postop-sepsis-risk.streamlit.app",
+        folder: "images/sepsis/",
+        preview: ["02-online-result.png", "03-online-graph.png", "05-local-result.png"], // small look-only teasers beside Screenshots
+        gallery: [
+          { name: "Online AI (Cerebras)", shots: [
+            ["01-online-processing.png", "Reading the clinical document with the online model"],
+            ["02-online-result.png", "Extracted findings and risk assessment"],
+            ["03-online-graph.png", "Sepsis risk over time"],
+          ] },
+          { name: "Local AI (Ollama)", shots: [
+            ["04-local-processing.png", "The same analysis running on-device"],
+            ["05-local-result.png", "Local model result"],
           ] },
         ],
       },
