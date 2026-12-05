@@ -88,7 +88,7 @@ const gal = {
     if (e.key === "ArrowRight") { e.preventDefault(); showShot(g.at + 1); }
   });
   g.dialog.addEventListener("close", () => {
-    document.documentElement.classList.remove("no-scroll");
+    if (!document.querySelector("dialog.board[open]")) document.documentElement.classList.remove("no-scroll");
     if (g.trigger) g.trigger.focus();
   });
   // Swipe left or right on the picture (touch screens)
@@ -193,45 +193,80 @@ function projectDrop(p) {
   return dropdown(p.title, "2 projects", list, [first, second]);
 }
 
-// A company with several named projects: click the company to open the list, then click a
-// project that has a write-up to open its panel (summary, Screenshots, sections).
-function itemsDrop(p) {
-  const rows = p.items.map((it) => {
+// A company with several named projects: one line on the page opens a pop-up board with a
+// card per project. A card with a write-up expands in place when clicked (summary, Screenshots,
+// sections); a plain-text project shows as a "Coming soon" card.
+function boardEntry(p) {
+  const dialog = make("dialog", "board");
+  dialog.setAttribute("aria-labelledby", "b-title");
+  const title = make("h2", "g-title", p.title);
+  title.id = "b-title";
+  const close = make("button", "g-close", "\u00d7");
+  close.type = "button";
+  close.setAttribute("aria-label", "Close " + p.title);
+  const head = make("div", "g-head");
+  head.append(title, close);
+  const kanban = make("div", "kanban");
+  const cards = p.items.map((it) => {
+    const card = make("div", "k-card");
     if (typeof it === "string") {
-      const plain = make("div", "item");
-      plain.append(make("h3", "title", it));
-      return plain;
+      card.classList.add("k-soon");
+      card.append(make("h3", "k-name", it), make("div", "muted k-note", "Coming soon"));
+      return card;
     }
-    const body = make("div", "nest");
-    const parts = [];
-    const add = (node) => { parts.push(node); body.append(node); };
-    if (it.summary) add(make("div", "muted proj", it.summary));
+    const toggle = make("button", "k-head");
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.append(make("span", "k-name", it.name));
+    const body = make("div", "k-body");
+    if (it.tagline) body.append(make("div", "k-tagline", it.tagline));
+    if (it.summary) body.append(make("div", "muted proj", it.summary));
     if (it.gallery) {
       const row = make("div", "shots");
       row.append(screenshots({ title: it.name, folder: it.folder, gallery: it.gallery }));
-      add(row);
+      body.append(row);
     }
-    (it.sections || []).forEach((s) => {
+    (it.sections || []).forEach((sec) => {
       const block = make("div", "proj");
-      block.append(make("div", "proj-head", s.heading));
-      if (s.text) block.append(make("div", "muted", s.text));
-      if (s.list) {
+      block.append(make("div", "proj-head", sec.heading));
+      if (sec.text) block.append(make("div", "muted", sec.text));
+      if (sec.list) {
         const ul = make("ul", "bullets");
-        ul.append(...s.list.map((t) => make("li", "", t)));
+        ul.append(...sec.list.map((t) => make("li", "", t)));
         block.append(ul);
       }
-      add(block);
+      body.append(block);
     });
-    return dropdown(it.name, it.tagline, body, parts);
+    body.id = "k-" + ++dropCount;
+    toggle.setAttribute("aria-controls", body.id);
+    toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(card.classList.toggle("open"))));
+    card.append(toggle, body);
+    return card;
   });
-  const list = make("div", "nest");
-  list.append(...rows);
-  return dropdown(p.title, p.items.length + " projects", list, rows);
+  kanban.append(...cards);
+  const panel = make("div", "b-panel");
+  panel.append(head, kanban);
+  dialog.append(panel);
+  document.body.append(dialog);
+
+  const item = make("div", "item");
+  const heading = make("h3", "title");
+  const open = make("button", "shots-open");
+  open.type = "button";
+  open.setAttribute("aria-haspopup", "dialog");
+  open.append(make("span", "name", p.title), make("span", "muted", p.items.length + " projects"));
+  heading.append(open);
+  item.append(heading);
+  open.addEventListener("click", () => { document.documentElement.classList.add("no-scroll"); dialog.showModal(); close.focus(); });
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => { document.documentElement.classList.remove("no-scroll"); open.focus(); });
+  return item;
 }
 
 projects.forEach((p) => {
   if (p.items) {
-    byId("work-list").append(itemsDrop(p));
+    byId("work-list").append(boardEntry(p));
     return;
   }
   if (p.extra) {

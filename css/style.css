@@ -157,8 +157,34 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .g-thumb { width: 72px; }
 }
 
+/* Project board: a pop-up with one card per project; a clicked card grows to show its details */
+.board { border: 0; padding: 0; margin: auto; background: transparent; color: var(--fg); width: 80vw; max-width: 94vw; max-height: 94vh; overflow: visible; }
+.board::backdrop { background: rgba(0, 0, 0, 0.72); }
+.board[open] { animation: gallery-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.b-panel { display: flex; flex-direction: column; gap: 18px; min-height: 30vh; max-height: 88vh; overflow-y: auto; padding: 18px 20px 20px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); }
+.kanban { display: flex; gap: 14px; align-items: flex-start; }
+.k-card { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; transition: flex-grow 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s; }
+.k-card.open { flex-grow: 4; border-color: var(--fg); }
+.k-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; border: 0; border-radius: 0; padding: 0; text-align: left; color: var(--fg); line-height: inherit; }
+.k-head::after { content: ""; flex: none; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.k-card.open .k-head::after { transform: translateY(1px) rotate(225deg); }
+.k-name { font-size: 15px; font-weight: 500; color: var(--fg); margin: 0; }
+.k-soon { opacity: 0.6; }
+.k-note { font-size: 13px; }
+.k-body { display: none; margin-top: 10px; }
+.k-card.open .k-body { display: block; animation: gallery-in 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.k-tagline { color: var(--fg); }
+.k-body .proj:first-of-type { padding-top: 12px; }
+
+@media (max-width: 760px) {
+  .board { width: 94vw; }
+  .kanban { flex-direction: column; align-items: stretch; }
+  .k-card, .k-card.open { flex: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .drop-body, .drop-row, .drop.open .drop-row, .drop-toggle .name::after,
   .connect > button::after, .connect-box, .connect-box > *, .connect-box.open > *, .g-thumb { transition: none; }
-  .gallery[open] { animation: none; }
+  .gallery[open], .board[open], .k-card.open .k-body { animation: none; }
+  .k-card, .k-head::after { transition: none; }
 }
