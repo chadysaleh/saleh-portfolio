@@ -72,10 +72,10 @@ const gal = {
   g.next.textContent = "›";
   g.caption.setAttribute("aria-live", "polite");
   const head = make("div", "g-head");
-  head.append(g.title, g.close);
+  head.append(g.title, g.tabs, g.close);
   g.stage.append(g.prev, g.img, g.next);
   const panel = make("div", "g-panel");
-  panel.append(head, g.tabs, g.stage, g.caption, g.strip);
+  panel.append(head, g.stage, g.caption, g.strip);
   g.dialog.append(panel);
   document.body.append(g.dialog);
 
