@@ -75,8 +75,8 @@ const projects = [
     // Two projects, shown as cards in a pop-up board (same format as Eurocomp Garage above).
     // Each can have a summary, a Screenshots gallery (files in images/<folder>/ with thumbs/) and a Live demo link.
     items: [
-      { name: "CIO Decision-Support Platform",
-        summary: "An AI decision-support platform that gives a CIO and their stakeholders one trusted place to turn financial documents, regulatory libraries and market data into cited, auditable insight. It covers document Q&A, credit risk analysis, UAE compliance search, market analytics and an automated daily CIO briefing. Built on Streamlit, Qdrant, BGE embeddings and open-weight LLMs.",
+      { name: "C-Suite Decision-Support Platform",
+        summary: "An AI decision-support platform that gives the C-suite and its stakeholders one trusted place to turn financial documents, regulatory libraries and market data into cited, auditable insight. It covers document Q&A, credit risk analysis, UAE compliance search, market analytics and an automated daily C-suite briefing. Built on Streamlit, Qdrant, BGE embeddings and open-weight LLMs.",
         folder: "images/medad/",
       gallery: [
         { name: "Document intelligence", shots: [
@@ -100,7 +100,7 @@ const projects = [
           ["12-analytics-area-segmentation.png", "Areas grouped into market tiers"],
         ] },
         { name: "Workflow and stack", shots: [
-          ["13-workflow-daily-briefing.png", "Automated daily CIO briefing"],
+          ["13-workflow-daily-briefing.png", "Automated daily C-suite briefing"],
           ["14-tech-stack.png", "How the platform is built"],
         ] },
       ],
