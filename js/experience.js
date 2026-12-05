@@ -7,7 +7,7 @@
 
 const experience = [
   {
-    role: "AI Business Associate",
+    role: "AI Business Associate (AI Product & Operations)",
     company: "Eurocomp Garage",
     logo: "images/logos/eurocomp.png",
     type: "Full-time",
