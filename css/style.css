@@ -35,13 +35,14 @@ a:hover { text-decoration-color: var(--fg); }
 .drop-toggle .name { text-decoration: underline; text-decoration-color: var(--link-line); text-underline-offset: 4px; }
 .drop-toggle:hover .name { text-decoration-color: var(--fg); }
 .drop-toggle .name::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 9px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-.drop.open .name::after { transform: translateY(1px) rotate(225deg); }
+.drop.open > h3 .name::after { transform: translateY(1px) rotate(225deg); }
 .drop-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s; }
 .drop-body > div { overflow: hidden; min-height: 0; }
 .drop-body :focus-visible { outline-offset: -2px; }
-.drop.open .drop-body { grid-template-rows: 1fr; visibility: visible; }
+.drop.open > .drop-body { grid-template-rows: 1fr; visibility: visible; }
 .drop-row { opacity: 0; transform: translateY(-6px); transition: opacity 0.25s, transform 0.25s; }
 .drop.open .drop-row { opacity: 1; transform: none; transition: opacity 0.45s, transform 0.45s; transition-delay: calc(var(--i) * 55ms + 80ms); }
+.drop:not(.open) .drop-row { opacity: 0; transform: translateY(-6px); transition: opacity 0.25s, transform 0.25s; transition-delay: 0s; }
 .cert-list .item { margin-top: 0; padding: 12px 0 0 14px; border-left: 1px solid var(--line); }
 .bullets { color: var(--muted); padding: 8px 0 0 16px; font-size: 13.5px; line-height: 1.65; }
 .bullets li { margin-bottom: 8px; }
