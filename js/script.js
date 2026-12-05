@@ -184,7 +184,7 @@ function boardEntry(p) {
   close.setAttribute("aria-label", "Close " + p.title);
   const head = make("div", "g-head");
   head.append(title, close);
-  const kanban = make("div", "kanban");
+  const kanban = make("div", p.even ? "kanban even" : "kanban");
   const cards = p.items.map((it) => {
     const card = make("div", "k-card");
     if (typeof it === "string") {

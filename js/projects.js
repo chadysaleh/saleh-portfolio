@@ -72,6 +72,7 @@ const projects = [
   },
   {
     title: "Medad Holding",
+    even: true, // cards stay the same width and each drops down on its own
     // Two projects, shown as cards in a pop-up board (same format as Eurocomp Garage above).
     // Each can have a summary, a Screenshots gallery (files in images/<folder>/ with thumbs/) and a Live demo link.
     items: [

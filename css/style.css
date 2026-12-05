@@ -174,6 +174,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .k-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; border: 0; border-radius: 0; padding: 0; text-align: left; color: var(--fg); line-height: inherit; }
 .k-head::after { content: ""; flex: none; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .k-card.open .k-head::after { transform: translateY(1px) rotate(225deg); }
+.kanban.even .k-card.open { flex-grow: 1; }
 .k-name { font-size: 15px; font-weight: 500; color: var(--fg); margin: 0; }
 .k-soon { opacity: 0.6; }
 .k-note { font-size: 13px; }
