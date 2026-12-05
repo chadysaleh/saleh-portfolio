@@ -111,18 +111,16 @@ const projects = [
         summary: "Built and deployed a live building-health dashboard in Python/Streamlit that tracks air quality, occupancy and outdoor dust across 13 rooms. It shows facility teams which rooms need attention before occupants feel it, and it triggers automated alerts and work orders so problems get fixed faster than with manual checks.",
         demo: "https://medad-ace.streamlit.app/",
         folder: "images/ace/",
-        preview: ["01-overview-light.png", "03-floor-plan-light.png", "05-documentation-dark.png"],
+        preview: ["01-overview.png", "02-floor-plan.png", "03-documentation.png"],
         gallery: [
           { name: "Building overview", shots: [
-            ["01-overview-light.png", "Building vitals and live telemetry, light mode"],
-            ["02-overview-dark.png", "The same overview in dark mode"],
+            ["01-overview.png", "Building vitals and live telemetry"],
           ] },
           { name: "Floor plan and zones", shots: [
-            ["03-floor-plan-light.png", "13 rooms on a live floor plan, light mode"],
-            ["04-floor-plan-dark.png", "Floor plan in dark mode"],
+            ["02-floor-plan.png", "13 rooms on a live floor plan"],
           ] },
           { name: "Documentation", shots: [
-            ["05-documentation-dark.png", "Built-in guide to tabs, sensors and automation rules"],
+            ["03-documentation.png", "Built-in guide to tabs, sensors and automation rules"],
           ] },
         ],
       },
