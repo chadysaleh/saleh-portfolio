@@ -307,7 +307,13 @@ experience.forEach((job) => {
   byId("experience-list").append(dropdown(job.role, detail, list, rows));
 });
 
-education.forEach((e) => byId("education-list").append(entry(e.school, e.degree.split(" - ")[1])));
+// Degree on the first grey line, date and GPA on a second one, so the column stays narrow
+education.forEach((e) => {
+  const [degree, ...rest] = e.degree.split(" - ")[1].split(" \u00b7 ");
+  const item = entry(e.school, degree);
+  if (rest.length) item.append(make("div", "muted", rest.join(" \u00b7 ")));
+  byId("education-list").append(item);
+});
 
 // One certificate; those with a verification link get a clickable title
 function certEntry(cert, showIssuer) {
