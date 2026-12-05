@@ -223,6 +223,17 @@ function boardEntry(p) {
       row.append(demoLink(it));
       body.append(row);
     }
+    // PDFs open in a new tab, in the browser's own viewer, so they scroll normally
+    (it.docs || []).forEach((d) => {
+      const row = make("div", "shots");
+      const link = make("a", "shots-link");
+      link.href = d.file;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.append(make("span", "name", d.name), make("span", "sr-only", " (PDF, opens in a new tab)"));
+      row.append(link);
+      body.append(row);
+    });
     (it.sections || []).forEach((sec) => {
       const block = make("div", "proj");
       block.append(make("div", "proj-head", sec.heading));

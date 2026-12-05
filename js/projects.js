@@ -12,6 +12,10 @@ const projects = [
       { name: "RCM Pricing Anomaly Platform",
         summary: "A 3-agent Snowflake Cortex pipeline over 1.6M+ billing records across 100+ practices that detects procedure pricing anomalies at the city, state and region level, so revenue cycle teams can maximize revenue for each practice.",
         folder: "images/imagen/",
+        docs: [
+          { name: "Research poster", file: "images/imagen/research-poster.pdf" },
+          { name: "Final project report", file: "images/imagen/final-project-report.pdf" },
+        ],
         preview: ["01-top-opportunities.png", "02-monthly-trends.png", "03-state-and-payer.png"], // small look-only teasers beside Screenshots
         gallery: [
           { name: "Revenue opportunity", shots: [
