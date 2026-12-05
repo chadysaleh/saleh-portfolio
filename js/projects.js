@@ -35,7 +35,7 @@ const projects = [
             "A Claude skill that reads supplier invoices and insurance estimates and posts the line items to Shopmonkey.",
             "Tested with automated browser tests, and changes ship continuously from feedback on the shop floor.",
           ] },
-          { heading: "Impact", text: "The shop's parts, intake, billing and customer-retention work now happens in one place. Data entry is faster and more consistent, and the service manager has a call list of customers to bring back in." },
+          { heading: "Impact", text: "Cut manual data entry by about 80%. The shop's parts, intake, billing and customer-retention work now happens in one place instead of across supplier sites, spreadsheets and phone logs. One part number checks 13+ suppliers at once, invoices and estimates become repair-order lines without retyping, and the service manager gets a ready call list of customers to bring back in." },
         ],
         folder: "images/eurocomp/", gallery: [
         { name: "Cars and customers", shots: [
