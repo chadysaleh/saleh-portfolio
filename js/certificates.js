@@ -151,7 +151,7 @@ const certificateGroups = [
         credentialId: "156188146",
       },
       {
-        title: "Bitcoin and Cryptocurrency Technologies (Coursera)",
+        title: "Bitcoin and Cryptocurrency Technologies",
         issuer: "Princeton University",
         logo: "images/logos/princeton.png",
         date: "Issued Oct 2025",
