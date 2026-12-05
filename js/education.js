@@ -7,7 +7,7 @@ const education = [
   {
     school: "Arizona State University",
     logo: "images/logos/asu.png",
-    degree: "Master of Science - MS, AI Business · May 2026 · GPA 3.9/4.0",
+    degree: "Master of Science - MS, AI Business · May 2026 · GPA 3.9",
   },
   {
     school: "University of Arizona",
