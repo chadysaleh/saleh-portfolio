@@ -171,28 +171,6 @@ function demoLink(project) {
   return link;
 }
 
-// A company with two projects: click the name to open both, like the Experience list.
-// The first has the description and Screenshots; the second the extra paragraph and Live demo.
-function projectDrop(p) {
-  const first = make("div", "proj");
-  first.append(make("div", "muted", p.description));
-  if (p.gallery) {
-    const row = make("div", "shots");
-    row.append(screenshots(p));
-    first.append(row);
-  }
-  const second = make("div", "proj");
-  second.append(make("div", "muted", p.extra));
-  if (p.demo) {
-    const row = make("div", "shots");
-    row.append(demoLink(p));
-    second.append(row);
-  }
-  const list = make("div");
-  list.append(first, second);
-  return dropdown(p.title, "2 projects", list, [first, second]);
-}
-
 // A company with several named projects: one line on the page opens a pop-up board with a
 // card per project. A card with a write-up expands in place when clicked (summary, Screenshots,
 // sections); a plain-text project shows as a "Coming soon" card.
@@ -224,6 +202,11 @@ function boardEntry(p) {
     if (it.gallery) {
       const row = make("div", "shots");
       row.append(screenshots({ title: it.name, folder: it.folder, gallery: it.gallery }));
+      body.append(row);
+    }
+    if (it.demo) {
+      const row = make("div", "shots");
+      row.append(demoLink(it));
       body.append(row);
     }
     (it.sections || []).forEach((sec) => {
@@ -267,10 +250,6 @@ function boardEntry(p) {
 projects.forEach((p) => {
   if (p.items) {
     byId("work-list").append(boardEntry(p));
-    return;
-  }
-  if (p.extra) {
-    byId("work-list").append(projectDrop(p));
     return;
   }
   const item = entry(p.title, p.description);
