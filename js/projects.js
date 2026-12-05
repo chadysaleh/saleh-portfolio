@@ -69,6 +69,7 @@ const projects = [
   {
     title: "Cleveland Clinic",
     description: "A post-operative sepsis risk platform that reads clinical documents with an LLM (Cerebras cloud or on-device Ollama), verifies every extracted finding against its source quote, and scores risk with deterministic NEWS2, SIRS, qSOFA and Sepsis-3 rules; 12/12 risk levels correct on a graded evaluation set.",
+    demo: "https://postop-sepsis-risk.streamlit.app",
   },
   {
     title: "Medad Holding",
