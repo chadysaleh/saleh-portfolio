@@ -317,8 +317,9 @@ education.forEach((e) => {
 
 // One certificate; those with a verification link get a clickable title
 function certEntry(cert, showIssuer) {
-  const date = (cert.date || "").replace("Issued ", "");
-  const item = entry(cert.title, [showIssuer && cert.issuer, date].filter(Boolean).join(", "));
+  // Dates stay in the data file but are not shown
+  const item = entry(cert.title, showIssuer ? cert.issuer : "");
+  if (!showIssuer) item.lastChild.remove();
   if (cert.url) {
     const link = make("a");
     const arrow = make("span", "", "↗");
