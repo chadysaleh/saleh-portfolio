@@ -16,6 +16,7 @@ const certificateGroups = [
         logo: "images/logos/anthropic.png",
         date: "Issued Nov 2026",
         expiry: "Expires Nov 2027",
+        url: "https://www.credly.com/badges/2519a6f9-f72e-4cbd-8e88-c43cbb6372f8/public_url",
       },
       {
         title: "AI Product Manager",
