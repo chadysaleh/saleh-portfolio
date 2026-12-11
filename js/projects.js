@@ -58,7 +58,27 @@ const projects = [
           ["13-documentation.png", "Built-in documentation"],
         ] },
       ] },
-      "Eurocomp Analytics Dashboard",
+      { name: "Eurocomp Analytics Dashboard",
+        summary: "A live operations and financial dashboard for Eurocomp Garage that syncs from Shopmonkey through Cloudflare and shows the shop's pipeline, repair orders, cash, sales mix, year-over-year results and customer retention in one place. Figures are hidden in these screenshots.",
+        folder: "images/eurocomp-dashboard/",
+        preview: ["01-overview.png", "05-sales-mix.png", "06-year-vs-year.png"], // small look-only teasers beside Screenshots
+        gallery: [
+          { name: "Operations", shots: [
+            ["01-overview.png", "How the business is doing and what needs attention"],
+            ["02-pipeline.png", "Quotes, open repair orders and turnaround"],
+            ["03-repair-orders.png", "Every paid repair order in the period"],
+          ] },
+          { name: "Financials", shots: [
+            ["04-money.png", "Cash collected, payment timing and open balances"],
+            ["05-sales-mix.png", "What the shop sells and which work earns the most"],
+            ["06-year-vs-year.png", "This year against last year"],
+          ] },
+          { name: "Customers and data", shots: [
+            ["07-customers.png", "Repeat customers and who stopped coming"],
+            ["08-about-the-data.png", "Live sync status and data checks"],
+          ] },
+        ],
+      },
       "Eurocomp Garage OS",
     ],
   },
