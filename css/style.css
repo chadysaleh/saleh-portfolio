@@ -64,6 +64,10 @@ button:hover { color: var(--fg); }
 /* Name on the left, Connect on the right, both inside the content width */
 .top { display: flex; justify-content: space-between; align-items: center; height: 26px; }
 .connect { position: relative; z-index: 10; }
+.v2-switch { margin-left: auto; margin-right: 10px; font-size: 13px; line-height: 1.75; color: var(--fg); padding: 2px 14px; }
+/* Version 2 replaces the page (see js/v2-boot.js); hidden until it has built */
+html.v2 main, html.v2 body > footer { display: none; }
+html.v2:not(.v2-ready) body { visibility: hidden; }
 .connect > button { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.75; color: var(--fg); padding: 2px 14px; }
 .connect > button::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-1px) rotate(45deg); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .connect > button[aria-expanded="true"]::after { transform: translateY(1px) rotate(225deg); }
