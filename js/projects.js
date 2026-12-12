@@ -138,6 +138,34 @@ const projects = [
       { name: "DIPA Job Pricer",
         tagline: "A quote and job-tracking app for a dry ice blasting shop",
         summary: "A single-page web app that builds a dry ice blasting quote from the job type and the shop's own costs. It then tracks the job through to the money. I built it with Claude for Dry Ice Pro Auto, an auto-detailing shop in Arizona.",
+        folder: "images/dipa/",
+        preview: ["dark-01-quote-customer-view.png", "dark-07-forecast-demo.png", "dark-08-benchmarks.png"], // small look-only teasers beside Screenshots
+        gallery: [
+          { name: "Quote", shots: [
+            ["dark-01-quote-customer-view.png", "Quote builder with the customer view of the quote"],
+            ["dark-02-quote-owner-view.png", "Owner view: margin, market check and where the cost goes"],
+            ["dark-10-customer-presentation.png", "Full-screen quote to show the customer on the spot"],
+          ] },
+          { name: "Estimates and jobs", shots: [
+            ["dark-03-estimates.png", "Saved estimates with margin and approval status"],
+            ["dark-04-estimates-approved.png", "Approved estimates ready to become jobs"],
+            ["dark-05-job-log-list.png", "Active jobs with time and dry ice used against the quote"],
+            ["dark-06-job-log-detail.png", "Job log: timers, dry ice used and crew costs for a job"],
+          ] },
+          { name: "Forecast and benchmarks", shots: [
+            ["dark-07-forecast-demo.png", "Forecast against the yearly revenue goal (demo data)"],
+            ["dark-08-benchmarks.png", "Every job type at the shop's rates next to market ranges"],
+          ] },
+          { name: "Settings", shots: [
+            ["dark-09-settings.png", "Every rate in the quote can be edited"],
+          ] },
+          { name: "Mobile", shots: [
+            ["mobile-01-quote.png", "Quote builder on a phone"],
+            ["mobile-02-quote-sheet.png", "Quote sheet with line items and actions"],
+            ["mobile-03-forecast.png", "Forecast on a phone"],
+            ["mobile-04-benchmarks.png", "Benchmarks on a phone"],
+          ] },
+        ],
         sections: [
           { heading: "The problem", text: "Dry ice blasting jobs are hard to price. The cost depends on blast hours, pounds of ice, labor, overhead, equipment wear, travel and the condition of the part. DIPA Job Pricer turns those inputs into a quote in seconds. It shows the owner the margin, and shows the customer a clean quote with a range and a deposit." },
           { heading: "Beyond the quote", text: "The same app tracks estimates through approval, then logs each job's time, ice used and real cost. It also forecasts revenue against yearly goals and compares the shop's prices to published market rates." },
