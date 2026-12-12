@@ -79,7 +79,29 @@ const projects = [
           ] },
         ],
       },
-      "Eurocomp Garage OS",
+      { name: "Eurocomp Garage OS",
+        summary: "The shop's own management system, built to take over from Shopmonkey. It already pulls repair orders, customers and inventory from Shopmonkey every night, and puts the workflow board, repair-order editor, customer and parts history, reports and a search across everything in one place. Names and figures are hidden in these screenshots.",
+        folder: "images/garage-os/",
+        preview: ["01-workflow-board.png", "02-repair-order.png", "06-inventory.png"], // small look-only teasers beside Screenshots
+        gallery: [
+          { name: "Shop floor", shots: [
+            ["01-workflow-board.png", "Workflow board: every estimate and repair order by stage"],
+            ["02-repair-order.png", "Repair order with services, parts and labor lines"],
+            ["03-dashboard.png", "Dashboard: sync status, unpaid invoices and low stock"],
+          ] },
+          { name: "Records", shots: [
+            ["04-orders-list.png", "All orders, filterable by status, date and technician"],
+            ["05-customer.png", "Customer page with vehicles and full service history"],
+            ["06-inventory.png", "Inventory with stock alerts and missing-cost checks"],
+            ["07-inventory-part-history.png", "Part detail with stock moves and the orders that used it"],
+          ] },
+          { name: "Tools", shots: [
+            ["08-reports-sales.png", "Sales, tax, technician and parts-margin reports"],
+            ["09-global-search.png", "One search across orders, vehicles and parts"],
+            ["10-settings-pricing.png", "Settings, including parts markup by cost range"],
+          ] },
+        ],
+      },
     ],
   },
   {
