@@ -58,7 +58,7 @@ const projects = [
           ["13-documentation.png", "Built-in documentation"],
         ] },
       ] },
-      { name: "Eurocomp Garage Live Executive Dashboard",
+      { name: "Eurocomp Garage Executive Dashboard",
         tagline: "A live executive dashboard for a European performance and collision shop in Tempe, AZ. It turns the shop's Shopmonkey data into a single view of sales, profit, technician performance and forecasts.",
         summary: "I designed and built a live business-intelligence dashboard for EuroComp Garage. A read-only data pipeline syncs repair orders, payments and timesheets from Shopmonkey into a cloud database every week, and the dashboard turns that into decisions. It shows where revenue comes from, which jobs and technicians drive profit, where money leaks through discounts, unpaid invoices or unclocked labor, and what the next 12 months are likely to bring. Sales figures were checked month by month against Shopmonkey's own reports and match to the cent.",
         sections: [
