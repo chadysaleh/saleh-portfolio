@@ -42,13 +42,7 @@
   var top = h("div", "header-top");
   top.append(back1, themeBtn);
   var tagline = h("p", "tagline");
-  tagline.append(
-    "Building data pipelines, vision workflows, and internal tools that improve operations. AI Business Associate at Eurocomp Garage. MS in AI Business at ",
-    a("https://www.asu.edu/", "Arizona State University"),
-    " (GPA 3.9), BS in Economics from the ",
-    a("https://www.arizona.edu/", "University of Arizona"),
-    "."
-  );
+  tagline.textContent = "Building data pipelines, vision workflows, and internal tools that improve operations. AI Business Associate at Eurocomp Garage.";
   header.append(top, h("h1", "", "Chady Saleh"), tagline);
 
   // ---------- Accordion rows (one open at a time) ----------
