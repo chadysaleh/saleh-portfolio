@@ -85,16 +85,16 @@
     return l;
   }
   var about = h("div");
-  var p1 = h("p", "", "I grew up in Phoenix and Abu Dhabi and studied economics, finance, and AI. For the past three years I’ve been building AI platforms, tools, and automation for companies, and I’ve been lucky to learn on real problems in healthcare, dental, and finance.");
+  var p1 = h("p", "", "I grew up in Phoenix and Abu Dhabi and studied economics, finance, and AI. For three years now, I’ve been building AI tools and automation that take manual work off people’s plates.");
   var p2 = h("p");
   p2.append(
-    "These days I’m the AI Business Associate at Eurocomp Garage, building the shop’s ",
+    "Today I’m the AI Business Associate at Eurocomp Garage, where I build the shop’s ",
     rowLink("projects", "tools"),
-    ": vehicle intake with computer vision, parts search across many suppliers, and repair-order autofill. Before that I held AI and data ",
+    ": computer-vision intake, multi-supplier parts search, and repair-order autofill. Before that, AI and data ",
     rowLink("experience", "roles"),
-    " across the US and the UAE."
+    " in healthcare, dental, and finance."
   );
-  var p3 = h("p", "", "Right now I spend most of my time on practical AI: agents, vision, and automation that give operations teams their time back.");
+  var p3 = h("p", "", "I like practical AI that saves teams real time. If you have a messy process, I’d love to hear about it.");
   about.append(p1, p2, p3);
 
   // Experience: year range on the left, role, company, then the bullets
