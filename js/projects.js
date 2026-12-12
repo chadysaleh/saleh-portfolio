@@ -80,7 +80,25 @@ const projects = [
         ],
       },
       { name: "Eurocomp Garage OS",
-        summary: "The shop's own management system, built to take over from Shopmonkey. It already pulls repair orders, customers and inventory from Shopmonkey every night, and puts the workflow board, repair-order editor, customer and parts history, reports and a search across everything in one place. Names and figures are hidden in these screenshots.",
+        tagline: "A custom shop management system",
+        summary: "Reverse engineered the workflows, pricing math and data model of Shopmonkey, a commercial automotive shop platform, and rebuilt a lean, faster version made to fit how our garage actually works. Eurocomp Garage, a European performance shop in Tempe, ran on Shopmonkey. It worked, but we were paying for features we didn't use and working around gaps we hit every day. I mapped how Shopmonkey handles repair orders, estimates, labor rates, parts markup, taxes, card fees and payments. Then I rebuilt it as our own web app, which now runs the shop floor.",
+        sections: [
+          { heading: "Proving the numbers", text: "Shopmonkey's data comes in through a nightly sync that only reads, never writes. The new system works out every invoice total itself and flags any order where its numbers don't match Shopmonkey's, so I could prove the rebuilt pricing logic was correct against real shop data." },
+          { heading: "What it does", list: [
+            "Workflow board: every car in the shop moves through stages from estimate to paid, with assigned technicians and how long each car has sat in each stage",
+            "Repair orders and estimates: services, parts, labor, fees, discounts, authorization tracking, payments, printable invoices and receipts",
+            "Customers and vehicles: full history and spending for each customer, plus duplicate detection and merging",
+            "Inventory: stock levels, low-stock alerts, cost and margin, and each part's usage history",
+            "Reports and dashboard: sales, technician hours, parts margin, unpaid invoices and sales-tax reporting",
+            "Global search (Ctrl+K): finds orders, customers, VINs, plates and part numbers from anywhere",
+            "Staff accountability: a \"who's working\" sign-in on shared PCs, with every change recorded under the person who made it",
+            "Two-PC safety: stops two people from overwriting each other's edits on the same order",
+            "Redact mode: one click swaps customer and staff names for aliases and blurs phone numbers, VINs, plates and dollar amounts, so the screen can be shown safely in demos",
+            "Dark mode, keyboard shortcuts and shop branding",
+          ] },
+          { heading: "Tech", text: "Cloudflare Workers, Cloudflare D1 (SQLite), Hono, Preact, esbuild and the Shopmonkey REST API. Money is stored in whole cents so totals never drift from rounding. It has automated tests on the pricing logic and backs up the database before every update." },
+          { heading: "My role", text: "I worked out what the shop needed, reverse engineered how Shopmonkey's workflows and pricing behave, and directed the build in 13 feature rounds. I used AI-assisted development (Claude) to design, build and ship it." },
+        ],
         folder: "images/garage-os/",
         preview: ["01-workflow-board.png", "02-repair-order.png", "06-inventory.png"], // small look-only teasers beside Screenshots
         gallery: [
