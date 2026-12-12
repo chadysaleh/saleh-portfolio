@@ -179,6 +179,7 @@ function boardEntry(p) {
   dialog.setAttribute("aria-labelledby", "b-title");
   const title = make("h2", "g-title", p.title);
   title.id = "b-title";
+  if (p.note) title.append(make("span", "muted g-note", p.note));
   const close = make("button", "g-close", "\u00d7");
   close.type = "button";
   close.setAttribute("aria-label", "Close " + p.title);

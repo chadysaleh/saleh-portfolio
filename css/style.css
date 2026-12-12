@@ -203,3 +203,4 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .gallery[open], .board[open], .k-card.open .k-body { animation: none; }
   .k-card, .k-head::after { transition: none; }
 }
+.g-note { font-size: 13px; font-weight: 400; margin-left: 10px; }
