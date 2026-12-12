@@ -81,7 +81,7 @@ const projects = [
       },
       { name: "Eurocomp Garage OS",
         tagline: "A custom shop management system",
-        summary: "Reverse engineered the workflows, pricing math and data model of Shopmonkey, a commercial automotive shop platform, and rebuilt a lean, faster version made to fit how our garage actually works. Eurocomp Garage, a European performance shop in Tempe, ran on Shopmonkey. It worked, but we were paying for features we didn't use and working around gaps we hit every day. I mapped how Shopmonkey handles repair orders, estimates, labor rates, parts markup, taxes, card fees and payments. Then I rebuilt it as our own web app, which now runs the shop floor.",
+        summary: "Reverse engineered the workflows, pricing math and data model of Shopmonkey, a commercial automotive shop platform, and rebuilt a lean, faster version made to fit how our garage actually works. I mapped how Shopmonkey handles repair orders, estimates, labor rates, parts markup, taxes, card fees and payments. Then I rebuilt it as our own web app, which now runs the shop floor.",
         sections: [
           { heading: "Proving the numbers", text: "Shopmonkey's data comes in through a nightly sync that only reads, never writes. The new system works out every invoice total itself and flags any order where its numbers don't match Shopmonkey's, so I could prove the rebuilt pricing logic was correct against real shop data." },
           { heading: "What it does", list: [
