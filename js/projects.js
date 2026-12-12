@@ -13,7 +13,7 @@ const projects = [
     items: [
       { name: "Eurocomp Tools",
         tagline: "An AI-powered operations platform for Eurocomp Garage",
-        summary: "Eurocomp Garage is a European performance and collision shop that runs on Shopmonkey. Daily work was spread across supplier websites, spreadsheets, phone logs and manual data entry. I designed and built Eurocomp Tools, one web platform that brings the shop's workflows together. It connects to live shop data through a custom integration I built on Cloudflare.",
+        summary: "Eurocomp Garage is a European performance and collision shop that runs on Shopmonkey. Daily work was spread across supplier websites, spreadsheets, phone logs and manual data entry. Designed and built Eurocomp Tools, one web platform that brings the shop's workflows together. It connects to live shop data through a custom integration built on Cloudflare.",
         sections: [
           { heading: "What it does", list: [
             "Vehicle Intake: checks a repair order and fills in intake details for each car.",
@@ -97,9 +97,9 @@ const projects = [
       },
       { name: "Eurocomp Garage OS",
         tagline: "A custom shop management system",
-        summary: "Reverse engineered the workflows, pricing math and data model of Shopmonkey, a commercial automotive shop platform, and rebuilt a lean, faster version made to fit how our garage actually works. I mapped how Shopmonkey handles repair orders, estimates, labor rates, parts markup, taxes, card fees and payments. Then I rebuilt it as our own web app, which now runs the shop floor.",
+        summary: "Reverse engineered the workflows, pricing math and data model of Shopmonkey, a commercial automotive shop platform, and rebuilt a lean, faster version made to fit how our garage actually works. Mapped how Shopmonkey handles repair orders, estimates, labor rates, parts markup, taxes, card fees and payments. Then I rebuilt it as our own web app, which now runs the shop floor.",
         sections: [
-          { heading: "Proving the numbers", text: "Shopmonkey's data comes in through a nightly sync that only reads, never writes. The new system works out every invoice total itself and flags any order where its numbers don't match Shopmonkey's, so I could prove the rebuilt pricing logic was correct against real shop data." },
+          { heading: "Proving the numbers", text: "Shopmonkey's data comes in through a nightly sync that only reads, never writes. The new system works out every invoice total itself and flags any order where its numbers don't match Shopmonkey's, to prove the rebuilt pricing logic was correct against real shop data." },
           { heading: "What it does", list: [
             "Workflow board: every car in the shop moves through stages from estimate to paid, with assigned technicians and how long each car has sat in each stage",
             "Repair orders and estimates: services, parts, labor, fees, discounts, authorization tracking, payments, printable invoices and receipts",
@@ -113,7 +113,7 @@ const projects = [
             "Dark mode, keyboard shortcuts and shop branding",
           ] },
           { heading: "Tech", text: "Cloudflare Workers, Cloudflare D1 (SQLite), Hono, Preact, esbuild and the Shopmonkey REST API. Money is stored in whole cents so totals never drift from rounding. It has automated tests on the pricing logic and backs up the database before every update." },
-          { heading: "My role", text: "I worked out what the shop needed, reverse engineered how Shopmonkey's workflows and pricing behave, and directed the build in 13 feature rounds. I used AI-assisted development (Claude) to design, build and ship it." },
+          { heading: "My role", text: "Worked out what the shop needed, reverse engineered how Shopmonkey's workflows and pricing behave, and directed the build in 13 feature rounds. Used AI-assisted development (Claude) to design, build and ship it." },
         ],
         folder: "images/garage-os/",
         preview: ["01-workflow-board.png", "02-repair-order.png", "06-inventory.png"], // small look-only teasers beside Screenshots
@@ -138,7 +138,7 @@ const projects = [
       },
       { name: "DIPA Job Pricer",
         tagline: "A quote and job-tracking app for a dry ice blasting shop",
-        summary: "A single-page web app that builds a dry ice blasting quote from the job type and the shop's own costs. It then tracks the job through to the money. I built it with Claude for Dry Ice Pro Auto, an auto-detailing shop in Arizona.",
+        summary: "A single-page web app that builds a dry ice blasting quote from the job type and the shop's own costs. It then tracks the job through to the money. Built with Claude for Dry Ice Pro Auto, an auto-detailing shop in Arizona.",
         folder: "images/dipa/",
         preview: ["dark-01-quote-customer-view.png", "dark-07-forecast-demo.png", "dark-08-benchmarks.png"], // small look-only teasers beside Screenshots
         gallery: [
