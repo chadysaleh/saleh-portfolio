@@ -58,8 +58,23 @@ const projects = [
           ["13-documentation.png", "Built-in documentation"],
         ] },
       ] },
-      { name: "Eurocomp Analytics Dashboard",
-        summary: "A live operations and financial dashboard for Eurocomp Garage that syncs from Shopmonkey through Cloudflare and shows the shop's pipeline, repair orders, cash, sales mix, year-over-year results and customer retention in one place. Figures are hidden in these screenshots.",
+      { name: "Eurocomp Garage Live Executive Dashboard",
+        tagline: "A live executive dashboard for a European performance and collision shop in Tempe, AZ. It turns the shop's Shopmonkey data into a single view of sales, profit, technician performance and forecasts.",
+        summary: "I designed and built a live business-intelligence dashboard for EuroComp Garage. A read-only data pipeline syncs repair orders, payments and timesheets from Shopmonkey into a cloud database every week, and the dashboard turns that into decisions. It shows where revenue comes from, which jobs and technicians drive profit, where money leaks through discounts, unpaid invoices or unclocked labor, and what the next 12 months are likely to bring. Sales figures were checked month by month against Shopmonkey's own reports and match to the cent.",
+        sections: [
+          { heading: "The problem", text: "The owner had years of data in Shopmonkey but no clear answers. Was the shop growing? Which techs were profitable after pay? Which jobs carried the month? What would next year look like? Shopmonkey's reports were scattered and hard to compare across months and years." },
+          { heading: "What I built", list: [
+            "Data pipeline: a read-only Extract → Clean → Normalize → Aggregate sync from the Shopmonkey API into a Cloudflare Worker and D1 database. It runs every Monday at 8 AM, with a manual \"Sync now\" button. It never writes back to Shopmonkey and stores no customer contact details.",
+            "15-page executive dashboard: Overview, Pipeline, Repair orders, Team, Money, Sales mix, Year vs year, Forecast, Customers and more. It covers four years of history (2023–2026), with dark and light themes and a mobile layout.",
+            "Tech pay and profit view: the owner enters each technician's pay, privately, and sees billed hours, labor sales and labor gross profit per tech, counting only the months each tech worked.",
+            "Forecast engine: a full-year projection of net sales and paid repair orders, built on exponential smoothing of revenue per business day. It has likely ranges that widen further out, a backtest table comparing five forecasting methods, an owner-set growth target, and a live view of the month in progress.",
+            "Data integrity: every month of 2026 was reconciled against Shopmonkey's order summary. Each gap was traced to a specific unpaid or disputed invoice.",
+            "Owner tools: a one-click Owner report PDF, a RO lookup with line-item detail, flags for negative margins, heavy discounts and unclocked labor, and a \"Hide numbers\" mode for sharing screenshots safely.",
+            "Quality process: parallel AI test agents checked every release, recomputing all forecast math independently and stress-testing the layout across 9 screen widths and 4 themes.",
+          ] },
+          { heading: "Impact", text: "The owner can see in seconds how the shop is doing against last year, who and what drives profit, where money is slipping, and what to expect next." },
+          { heading: "Tech", text: "Shopmonkey REST API, Cloudflare Workers + D1 (SQL), JavaScript/HTML/CSS, Python build pipeline, exponential-smoothing forecasting with backtesting, jsPDF, Playwright automated testing, built with Claude (AI-assisted development)." },
+        ],
         folder: "images/eurocomp-dashboard/",
         preview: ["01-overview.png", "05-sales-mix.png", "06-year-vs-year.png"], // small look-only teasers beside Screenshots
         gallery: [
