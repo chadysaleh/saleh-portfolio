@@ -60,7 +60,7 @@ const projects = [
       ] },
       { name: "Eurocomp Garage Executive Dashboard",
         tagline: "A live executive dashboard that turns the shop's data into a single view of sales, profit, technician performance and forecasts.",
-        summary: "I designed and built a live business-intelligence dashboard for Eurocomp Garage. A read-only pipeline syncs repair orders, payments and timesheets from Shopmonkey every week. It shows where revenue comes from, which jobs and technicians drive profit, where money leaks, and what the next 12 months are likely to bring. Sales figures match Shopmonkey's own reports to the cent.",
+        summary: "Designed and built a live business-intelligence dashboard for Eurocomp Garage. A read-only pipeline syncs repair orders, payments and timesheets from Shopmonkey every week. It shows where revenue comes from, which jobs and technicians drive profit, where money leaks, and what the next 12 months are likely to bring. Sales figures match Shopmonkey's own reports to the cent.",
         sections: [
           { heading: "The problem", text: "The owner had years of data in Shopmonkey but no clear answers. Was the shop growing? Which techs were profitable after pay? Which jobs carried the month? What would next year look like? Shopmonkey's reports were scattered and hard to compare across months and years." },
           { heading: "What I built", list: [
