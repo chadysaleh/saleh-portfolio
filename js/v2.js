@@ -85,17 +85,16 @@
     return l;
   }
   var about = h("div");
-  var p1 = h("p");
-  p1.append("I build tools that take manual work out of operations. I finished a Master’s in AI Business at Arizona State University with a 3.9 GPA, after a Bachelor’s in Economics at the University of Arizona.");
+  var p1 = h("p", "", "I grew up in Phoenix and Abu Dhabi and studied economics, finance, and AI. For the past three years I’ve been building AI platforms, tools, and automation for companies, and I’ve been lucky to learn on real problems in healthcare, dental, and finance.");
   var p2 = h("p");
   p2.append(
     "These days I’m the AI Business Associate at Eurocomp Garage, building the shop’s ",
     rowLink("projects", "tools"),
     ": vehicle intake with computer vision, parts search across many suppliers, and repair-order autofill. Before that I held AI and data ",
     rowLink("experience", "roles"),
-    " in healthcare, dental revenue cycle, and finance, across the US and the UAE."
+    " across the US and the UAE."
   );
-  var p3 = h("p", "", "Right now I’m focused on practical AI: agents, vision, and automation that give operations teams their time back.");
+  var p3 = h("p", "", "Right now I spend most of my time on practical AI: agents, vision, and automation that give operations teams their time back.");
   about.append(p1, p2, p3);
 
   // Experience: year range on the left, role, company, then the bullets
