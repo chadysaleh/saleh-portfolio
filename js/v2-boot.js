@@ -25,7 +25,7 @@
   // By DOMContentLoaded the page's own scripts (and their data) have run
   document.addEventListener("DOMContentLoaded", function () {
     var s = document.createElement("script");
-    s.src = "js/v2.js?v=5";
+    s.src = "js/v2.js?v=6";
     document.body.appendChild(s);
   });
   // If Version 2 fails to start, fall back to the original layout
