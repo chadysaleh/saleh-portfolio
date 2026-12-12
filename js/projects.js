@@ -12,7 +12,7 @@ const projects = [
     items: [
       { name: "Eurocomp Tools",
         tagline: "An AI-powered operations platform for Eurocomp Garage",
-        summary: "Eurocomp Garage is a European performance and collision shop that runs on Shopmonkey. Daily work was spread across supplier websites, spreadsheets, phone logs and manual data entry. I designed and built Eurocomp Tools, one web platform that brings the shop's workflows together. It connects to live shop data through a custom integration I built on Cloudflare.",
+        summary: "Eurocomp Garage is a European performance and collision shop that runs on Shopmonkey. Daily work was spread across supplier websites, spreadsheets, phone logs and manual data entry. I designed and built Eurocomp Tools, one web platform that brings the shop's workflows together. It connects to live shop data through a custom integration I built on Cloudflare. (Sensitive info redacted.)",
         sections: [
           { heading: "What it does", list: [
             "Vehicle Intake: checks a repair order and fills in intake details for each car.",
@@ -60,7 +60,7 @@ const projects = [
       ] },
       { name: "Eurocomp Garage Executive Dashboard",
         tagline: "A live executive dashboard that turns the shop's data into a single view of sales, profit, technician performance and forecasts.",
-        summary: "Designed and built a live business-intelligence dashboard for Eurocomp Garage. A read-only pipeline syncs repair orders, payments and timesheets from Shopmonkey every week. It shows where revenue comes from, which jobs and technicians drive profit, where money leaks, and what the next 12 months are likely to bring. Sales figures match Shopmonkey's own reports to the cent.",
+        summary: "Designed and built a live business-intelligence dashboard for Eurocomp Garage. A read-only pipeline syncs repair orders, payments and timesheets from Shopmonkey every week. It shows where revenue comes from, which jobs and technicians drive profit, where money leaks, and what the next 12 months are likely to bring. Sales figures match Shopmonkey's own reports to the cent. (Sensitive info redacted.)",
         sections: [
           { heading: "The problem", text: "The owner had years of data in Shopmonkey but no clear answers. Was the shop growing? Which techs were profitable after pay? Which jobs carried the month? What would next year look like? Shopmonkey's reports were scattered and hard to compare across months and years." },
           { heading: "What I built", list: [
@@ -96,7 +96,7 @@ const projects = [
       },
       { name: "Eurocomp Garage OS",
         tagline: "A custom shop management system",
-        summary: "Reverse engineered the workflows, pricing math and data model of Shopmonkey, a commercial automotive shop platform, and rebuilt a lean, faster version made to fit how our garage actually works. I mapped how Shopmonkey handles repair orders, estimates, labor rates, parts markup, taxes, card fees and payments. Then I rebuilt it as our own web app, which now runs the shop floor.",
+        summary: "Reverse engineered the workflows, pricing math and data model of Shopmonkey, a commercial automotive shop platform, and rebuilt a lean, faster version made to fit how our garage actually works. I mapped how Shopmonkey handles repair orders, estimates, labor rates, parts markup, taxes, card fees and payments. Then I rebuilt it as our own web app, which now runs the shop floor. (Sensitive info redacted.)",
         sections: [
           { heading: "Proving the numbers", text: "Shopmonkey's data comes in through a nightly sync that only reads, never writes. The new system works out every invoice total itself and flags any order where its numbers don't match Shopmonkey's, so I could prove the rebuilt pricing logic was correct against real shop data." },
           { heading: "What it does", list: [
@@ -137,7 +137,7 @@ const projects = [
       },
       { name: "DIPA Job Pricer",
         tagline: "A quote and job-tracking app for a dry ice blasting shop",
-        summary: "A single-page web app that builds a dry ice blasting quote from the job type and the shop's own costs. It then tracks the job through to the money. I built it with Claude for Dry Ice Pro Auto, an auto-detailing shop in Arizona.",
+        summary: "A single-page web app that builds a dry ice blasting quote from the job type and the shop's own costs. It then tracks the job through to the money. I built it with Claude for Dry Ice Pro Auto, an auto-detailing shop in Arizona. (Sensitive info redacted.)",
         folder: "images/dipa/",
         preview: ["dark-01-quote-customer-view.png", "dark-07-forecast-demo.png", "dark-08-benchmarks.png"], // small look-only teasers beside Screenshots
         gallery: [
