@@ -212,7 +212,9 @@
   var things = [
     ["Data & AI pipelines", "Turning large, messy records into pipelines and agents that find revenue and cut manual review."],
     ["Vision & automation", "Camera and document workflows that replace retyping: VINs, invoices and estimates straight into the system."],
-    ["Internal tools", "Web apps and dashboards for operations teams: parts search, live financials, customer follow-ups."]
+    ["Internal tools", "Web apps and dashboards for operations teams: parts search, live financials, customer follow-ups."],
+    ["AI strategy", "Finding where AI pays off in your operations, and a clear plan to get there."],
+    ["AI products", "Taking an AI idea from prototype to a working product people use."]
   ];
   var help = h("div", "help-view");
   help.hidden = true;
@@ -240,7 +242,7 @@
   var contact = a("mailto:" + EMAIL, "Contact me");
   contact.className = "help-contact";
   var content = h("div", "help-content");
-  content.append(h("h2", "help-title", "3 things I can help with"), buttons, sub, contact);
+  content.append(h("h2", "help-title", "Things I can help with"), buttons, sub, contact);
   help.append(backBtn, content);
 
   function openHelp() {
