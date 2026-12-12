@@ -20,12 +20,12 @@
   root.classList.add("v2");
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "css/v2.css?v=4";
+  css.href = "css/v2.css?v=5";
   document.head.appendChild(css);
   // By DOMContentLoaded the page's own scripts (and their data) have run
   document.addEventListener("DOMContentLoaded", function () {
     var s = document.createElement("script");
-    s.src = "js/v2.js?v=7";
+    s.src = "js/v2.js?v=8";
     document.body.appendChild(s);
   });
   // If Version 2 fails to start, fall back to the original layout

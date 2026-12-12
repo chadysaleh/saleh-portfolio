@@ -94,16 +94,12 @@ html.v2.dark #v2 .icon-dark { display: inline; }
 #v2 .help-title { font-family: Fraunces, Georgia, serif; font-size: 1.5rem; font-weight: 400; text-align: center; color: var(--t); }
 #v2 .help-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 #v2 .help-btn { font-size: 0.9rem; border: 1px solid var(--bd); border-radius: 4px; padding: 0.5rem 1.5rem; color: var(--t); transition: border-color 0.15s ease; text-align: center; }
-#v2 .help-btn:hover, #v2 .help-btn[aria-pressed="true"] { border-color: var(--t); }
-#v2 .help-subtitle { font-size: 0.85rem; color: var(--t2); text-align: center; max-width: 480px; line-height: 1.6; opacity: 0; transition: opacity 0.2s ease; height: 3.2em; }
 
 @media (max-width: 768px) {
   #v2 .page { padding: 3rem 1.25rem; }
   #v2 h1 { font-size: 1.75rem; }
   #v2 .help-buttons { width: 100%; gap: 0.5rem; }
   #v2 .help-btn { padding: 0.55rem 0.9rem; font-size: 0.8rem; }
-  #v2 .help-subtitle { height: 4.9em; }
-  #v2 .help-btn[aria-pressed="true"] { background: var(--t); color: var(--bg2); border-color: var(--t); }
 }
 @media (max-width: 500px) {
   #v2 .page { padding: 2rem 1rem; }
@@ -112,5 +108,5 @@ html.v2.dark #v2 .icon-dark { display: inline; }
   #v2 .career-meta { width: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #v2 summary::before, #v2 .project-item, #v2 .help-trigger, #v2 .help-contact, #v2 .help-subtitle, #v2 .help-btn { transition: none; }
+  #v2 summary::before, #v2 .project-item, #v2 .help-trigger, #v2 .help-contact, #v2 .help-btn { transition: none; }
 }

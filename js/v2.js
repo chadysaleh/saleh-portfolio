@@ -209,40 +209,19 @@
   page.append(header, main, helpBtn, footer);
 
   // ---------- "How I can help": replaces the page, closes with the arrow or Escape ----------
-  var things = [
-    ["Data & AI pipelines", "Turning large, messy records into pipelines and agents that find revenue and cut manual review."],
-    ["Vision & automation", "Camera and document workflows that replace retyping: VINs, invoices and estimates straight into the system."],
-    ["Internal tools", "Web apps and dashboards for operations teams: parts search, live financials, customer follow-ups."],
-    ["AI strategy", "Finding where AI pays off in your operations, and a clear plan to get there."],
-    ["AI products", "Taking an AI idea from prototype to a working product people use."]
-  ];
+  var things = ["Data & AI pipelines", "Vision & automation", "Internal tools", "AI strategy", "AI products"];
   var help = h("div", "help-view");
   help.hidden = true;
   var backBtn = h("button", "help-back", "←");
   backBtn.type = "button";
   backBtn.setAttribute("aria-label", "Go back");
-  var sub = h("p", "help-subtitle");
-  sub.setAttribute("aria-live", "polite");
-  var chips = things.map(function (t) {
-    var b = h("button", "help-btn", t[0]);
-    b.type = "button";
-    b.setAttribute("aria-pressed", "false");
-    var show = function () { sub.textContent = t[1]; sub.style.opacity = "1"; };
-    b.addEventListener("mouseenter", show);
-    b.addEventListener("focus", show);
-    b.addEventListener("mouseleave", function () { if (!chips.some(function (c) { return c.getAttribute("aria-pressed") === "true"; })) sub.style.opacity = "0"; });
-    b.addEventListener("click", function () {
-      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
-      show();
-    });
-    return b;
-  });
+  var chips = things.map(function (t) { return h("span", "help-btn", t); });
   var buttons = h("div", "help-buttons");
   buttons.append.apply(buttons, chips);
   var contact = a("mailto:" + EMAIL, "Contact me");
   contact.className = "help-contact";
   var content = h("div", "help-content");
-  content.append(h("h2", "help-title", "Things I can help with"), buttons, sub, contact);
+  content.append(h("h2", "help-title", "Things I can help with"), buttons, contact);
   help.append(backBtn, content);
 
   function openHelp() {
@@ -259,8 +238,6 @@
     fade(help, 1, 0, 250, "ease-out").then(function () {
       help.hidden = true;
       page.hidden = false;
-      chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
-      sub.style.opacity = "0";
       helpBtn.focus();
       return fade(page, 0, 1, 250, "ease-in");
     });
